@@ -6,6 +6,8 @@
 
 > Consulte também [`GUIA-DE-EXECUCAO.md`](GUIA-DE-EXECUCAO.md) para o checklist de fechamento e entrega.
 
+> **Trabalho 2 (implementação):** ver [`trabalho-2/README.md`](trabalho-2/README.md).
+
 **Natureza da análise:** modelo hipotético para planejamento e desenho arquitetural. As rodadas, capacidades e riscos abaixo são hipóteses do caso, não resultados de ataques ou medições em uma plataforma real. Não houve implementação nem testes invasivos. O uso de automação para obter recursos escassos, contornar CAPTCHA e reter estoque tem correspondência com as categorias OAT-005, OAT-009 e OAT-021 da OWASP [2]; os detalhes de CPF, fila e controles são escolhas deste modelo.
 
 ---
