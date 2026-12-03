@@ -1,0 +1,136 @@
+# =====================================================================
+# HIPÓTESES DO MODELO — NÃO SÃO DADOS REAIS
+# =====================================================================
+# Todos os valores abaixo são suposições escolhidas para a simulação ser
+# legível e para a disputa entre os agentes aparecer em poucas rodadas.
+# Nenhum foi medido em uma plataforma real. O motivo de cada valor está no
+# comentário ao lado. Para testar outros valores, altere aqui ou crie um
+# cenário na seção [[cenario]] no fim do arquivo.
+# =====================================================================
+
+[simulacao]
+# Mínimo exigido pelo enunciado é 3; 12 permite ver mais de um ciclo de
+# ataque, defesa e contra-adaptação (e o efeito da memória do scalper).
+rodadas = 12
+# Semente única para toda aleatoriedade (ordem da fila e detecção de revenda).
+semente = 42
+
+[venda]
+# Lotação pequena para a tabela de resultados caber numa tela.
+estoque = 100
+# Limite por CPF/conta do Trabalho 1 (§3.1). Cada conta do scalper tenta
+# comprar o máximo permitido.
+limite_por_cpf = 2
+# Demanda legítima menor que o estoque: sem scalper, todo comprador legítimo
+# compra. Assim, qualquer legítimo sem ingresso é efeito do conflito.
+compradores_legitimos = 90
+# Fração dos compradores legítimos que compram em dupla (família/casal) usando
+# o mesmo cartão e o mesmo dispositivo. É a fonte de falso positivo: duplas
+# legítimas se parecem com um pequeno grupo de contas do scalper.
+fracao_em_familia = 0.2
+# Fração dos ingressos do scalper que a plataforma enxerga no mercado
+# secundário (T1 §3.1: "ingressos reaparecendo no mercado secundário").
+# Menor que 1 porque a plataforma não monitora toda revenda.
+prob_revenda_detectada = 0.6
+
+[scalper]
+# Ágio por ingresso revendido. Alto o bastante para compensar a automação
+# (pressuposto 3 do T1: o ganho supera o custo de burlar).
+agio_por_ingresso = 150.0
+# Custo, por abertura, de cada conta com CPF de terceiro ("laranja").
+custo_conta = 30.0
+# Custo de cada cartão de pagamento distinto. É o recurso mais caro de
+# diversificar, por isso o scalper começa compartilhando cartões.
+custo_cartao = 40.0
+# Custo de cada dispositivo/proxy distinto. Mais barato que o cartão.
+custo_dispositivo = 20.0
+# Orçamento por abertura. Limita quantas contas o scalper consegue manter e
+# faz a diversificação reduzir a escala do ataque.
+orcamento = 1500.0
+# Teto de contas/CPFs de terceiros disponíveis.
+max_contas = 60
+# Primeira abertura funciona como sonda (T1 §3.3, rodada 1): compra comum.
+contas_iniciais = 1
+# Depois de N rodadas sem bloqueio por um sinal, o scalper tenta agrupar
+# mais contas nesse sinal para economizar.
+rodadas_para_reagrupar = 2
+# Por quantas rodadas o scalper lembra o tamanho de grupo que foi bloqueado.
+# Memória limitada permite que ele perceba quando a plataforma relaxa.
+memoria_de_bloqueio = 4
+# false = scalper não muda o agrupamento (usado no experimento contrafactual).
+adaptativo = true
+
+[plataforma]
+# Ordem em que a plataforma liga os sinais de vínculo entre contas
+# (T1 §3.3, rodada 2: vários CPFs ligados ao mesmo cartão ou dispositivo).
+ordem_dos_sinais = ["cartao", "dispositivo"]
+# Um sinal começa bloqueando grupos de 3+ contas no mesmo atributo: deixa
+# passar duplas (casais/famílias) para evitar falso positivo.
+limiar_inicial = 3
+# Grupos de 1 conta nunca são suspeitos; 2 é o limiar mais rígido possível.
+limiar_minimo = 2
+# Ingressos vistos na revenda acima deste valor disparam endurecimento.
+# ~10% do estoque: tolerância para revenda ocasional.
+revenda_alvo = 10
+# Contestações de bloqueio acima deste valor disparam afrouxamento.
+# A plataforma aceita poucos falsos positivos antes de recuar.
+max_contestacoes = 5
+# Um sinal que passa N rodadas sem bloquear ninguém é desligado para poupar
+# custo e atrito (jogo de inspeção, T1 §3.2).
+rodadas_ociosas_para_relaxar = 2
+# Custo de manter cada sinal ligado, em pontos de utilidade por rodada.
+custo_por_sinal = 5.0
+# Penalidade, em pontos de utilidade, por comprador legítimo bloqueado.
+penalidade_falso_positivo = 2.0
+# false = plataforma fica sempre em B1 (usado no experimento contrafactual).
+adaptativa = true
+
+# =====================================================================
+# CENÁRIOS DA ANÁLISE DE SENSIBILIDADE
+# Cada cenário altera alguns valores acima e roda a simulação inteira.
+# =====================================================================
+
+[[cenario]]
+nome = "base"
+motivo = "Valores acima, sem alteração."
+alteracoes = {}
+
+[[cenario]]
+nome = "plataforma fixa (contrafactual)"
+motivo = "Plataforma nunca adapta: mostra o que o scalper faz sem resposta."
+alteracoes = { "plataforma.adaptativa" = false }
+
+[[cenario]]
+nome = "scalper fixo (contrafactual)"
+motivo = "Scalper nunca muda o agrupamento: mostra o efeito de não adaptar."
+alteracoes = { "scalper.adaptativo" = false }
+
+[[cenario]]
+nome = "ágio baixo"
+motivo = "Pressuposto 3 do T1: quando o ágio não cobre a diversificação, o scalper recua."
+alteracoes = { "scalper.agio_por_ingresso" = 40.0 }
+
+[[cenario]]
+nome = "ágio alto"
+motivo = "Evento muito procurado: o scalper aguenta custos maiores."
+alteracoes = { "scalper.agio_por_ingresso" = 400.0 }
+
+[[cenario]]
+nome = "sem famílias"
+motivo = "Sem duplas legítimas, endurecer não gera contestação."
+alteracoes = { "venda.fracao_em_familia" = 0.0 }
+
+[[cenario]]
+nome = "revenda pouco visível"
+motivo = "Plataforma enxerga só 10% da revenda: reage tarde ou não reage."
+alteracoes = { "venda.prob_revenda_detectada" = 0.1 }
+
+[[cenario]]
+nome = "cartão barato"
+motivo = "Diversificar cartões custa pouco: a defesa por cartão perde efeito."
+alteracoes = { "scalper.custo_cartao" = 5.0 }
+
+[[cenario]]
+nome = "outra semente"
+motivo = "Mesmos valores, outra ordem de fila: separa o efeito das regras do acaso."
+alteracoes = { "simulacao.semente" = 7 }
