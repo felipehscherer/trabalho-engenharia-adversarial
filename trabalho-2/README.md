@@ -59,7 +59,7 @@ Requer Python 3.11+ e `pytest` (nenhuma outra dependência).
 
 ```bash
 cd trabalho-2
-python -m pytest                       # 70 testes
+python -m pytest                       # 76 testes
 python -m simulador                    # 12 rodadas com config.toml -> resultados/
 python -m simulador --sensibilidade    # também gera resultados/sensibilidade.md
 python -m simulador --rodadas 3        # mínimo do enunciado
@@ -119,7 +119,9 @@ Regras de decisão:
    dispositivo).
 3. **N rodadas sem bloqueio em *s* → `reagrupar`:** dobra o grupo para
    economizar, sem chegar ao tamanho bloqueado que ainda lembra.
-4. **Escolha das contas:** usa o maior número que cabe no orçamento. Se a receita
+4. **Escolha das contas:** usa o maior número que cabe no orçamento da rodada
+   (base + `fracao_reinvestida` × lucro da rodada anterior; prejuízo não reduz o
+   base). Se a receita
    esperada por conta (limite × ágio × taxa de sucesso) for ≤ custo por conta →
    **`recuar`** para compra comum (A1).
 
@@ -160,7 +162,7 @@ por CPF. Cada legítimo quer 1 ingresso; cada conta do scalper quer o limite.
 |---|---|
 | [`resultados/rodadas.jsonl`](resultados/rodadas.jsonl) | Uma linha JSON por rodada: célula da matriz; estratégia, regra e motivo de cada agente; resultado; observação de cada lado; adaptação para a rodada seguinte; métricas |
 | [`resultados/relatorio.md`](resultados/relatorio.md) | Tabela por rodada e **cadeia causal** (o que cada lado fez, viu e mudou) |
-| [`resultados/sensibilidade.md`](resultados/sensibilidade.md) | Nove cenários com valores alternativos |
+| [`resultados/sensibilidade.md`](resultados/sensibilidade.md) | Doze cenários, incluindo a base |
 
 ## 7. Hipóteses do modelo
 
@@ -183,6 +185,7 @@ lado. Um teste falha se algum valor ficar sem comentário.
 | `scalper.custo_cartao` | 40 | O recurso mais caro de diversificar, por isso o scalper começa compartilhando |
 | `scalper.custo_dispositivo` | 20 | Dispositivo/proxy, mais barato que cartão |
 | `scalper.orcamento` | 1500 | Limita a escala: diversificar reduz o número de contas |
+| `scalper.fracao_reinvestida` | 0 | Parte do lucro da rodada anterior somada ao orçamento; 0 mantém o orçamento fixo, 0,5 é comparado nos cenários |
 | `scalper.max_contas` | 60 | Teto de CPFs de terceiros disponíveis |
 | `scalper.contas_iniciais` | 1 | Rodada 1 como sonda (T1 §3.3) |
 | `scalper.rodadas_para_reagrupar` | 2 | Paciência antes de tentar economizar |
@@ -239,6 +242,8 @@ Gerada com `python -m simulador --sensibilidade` (completa em
 | cartão barato (5) | 2 · 52 · 0 · 50 · 0 · 43 · 40 · 2 · 48 · 2 · 36 · 46 | 321 | 281 | 36 |
 | outra semente (7) | 2 · 49 · 0 · 34 · 0 · 32 · 34 · 0 · 34 · 0 · 28 · 26 | 239 | 203 | 36 |
 | reter para revisão | 2 · 50 · 0 · 36 · 0 · 26 · 34 · 0 · 34 · 30 · 0 · 0 | 212 | 150 | 0 |
+| reinvestimento (0,5) | 2 · 56 · 0 · 0 · 34 · 0 · 0 · 26 · 50 · 0 · 28 · 0 | 196 | 180 | 36 |
+| ágio alto com reinvestimento | 2 · 61 · 0 · 36 · 0 · 0 · 28 · 60 · 0 · 30 · 0 · 28 | 245 | 219 | 36 |
 
 **O que muda com os valores:**
 - **Adaptação da plataforma:** sem ela, o scalper leva 2,3× mais ingressos
@@ -253,8 +258,15 @@ Gerada com `python -m simulador --sensibilidade` (completa em
 - **Ágio:**
   - Ágio baixo faz o scalper alternar entre recuar (A1) e voltar quando
     reagrupar barateia o ataque. É o ciclo do jogo de inspeção do T1 §3.2.
-  - Ágio alto não muda o comportamento, só o lucro, porque o orçamento fixo é o
-    que limita a escala (ver limitações).
+  - Com orçamento fixo, ágio alto não muda o comportamento, só o lucro.
+- **Reinvestimento:** o orçamento passa a crescer depois de uma rodada
+  lucrativa, e o ágio alto deixa de ser igual à base (chega ao teto de 60
+  contas em várias rodadas). Maior escala não significa ganho maior:
+  - Com ágio 150, o scalper leva 196 ingressos contra 236 da base, tem 271
+    contas bloqueadas contra 111 e lucra 6150 contra 19290.
+  - Com ágio 400, leva 245 contra 236, mas lucra 70160 contra 78290.
+  - Nas rodadas barradas, o gasto extra é perdido inteiro. O scalper maximiza o
+    número de contas que cabe no orçamento, não o lucro esperado.
 - **Custo de diversificar:** com cartão barato, a defesa por cartão perde
   efeito (321 ingressos).
 - **Acaso:** com outra semente, o padrão é o mesmo (239 contra 236). A dinâmica
@@ -273,8 +285,10 @@ Gerada com `python -m simulador --sensibilidade` (completa em
 **Limitações:**
 - Os valores são hipóteses, e o resultado quantitativo depende deles (seção 9).
   Servem para comparar cenários, não para prever uma venda real.
-- O orçamento do scalper é fixo: ele não reinveste o lucro. Por isso o ágio alto
-  não muda a escala.
+- Na base, o orçamento do scalper é fixo (`fracao_reinvestida` = 0). Com
+  reinvestimento, só o lucro da rodada anterior conta (não há caixa acumulado),
+  `max_contas` passa a limitar a escala e ele gasta todo o extra mesmo quando o
+  risco de bloqueio não compensa (seção 9).
 - O scalper decide só pela margem da próxima rodada. Ele não considera o lucro
   acumulado, então com ágio baixo volta a atacar mesmo tendo prejuízo total.
 - No modo `bloquear`, todo legítimo bloqueado contesta. No modo `reter`, a
@@ -294,7 +308,8 @@ Gerada com `python -m simulador --sensibilidade` (completa em
 **Melhorias possíveis:**
 - No modo `reter`, uma regra que afrouxa quando a revisão de legítimos fica
   cara, ou que guarda quem já foi liberado para não revisá-lo de novo.
-- Orçamento que acompanha o lucro.
+- Scalper que escolhe a escala pelo risco de bloqueio, em vez de gastar todo o
+  orçamento reinvestido.
 - Scalper com sondas parciais (testar um subgrupo antes de arriscar todas as
   contas).
 - Sinal de idade da conta.
@@ -302,15 +317,15 @@ Gerada com `python -m simulador --sensibilidade` (completa em
 
 ## 11. Testes
 
-- **70 testes** em [`tests/`](tests/), escritos antes do código, conforme o
+- **76 testes** em [`tests/`](tests/), escritos antes do código, conforme o
   [`CLAUDE.md`](../CLAUDE.md). Eles verificam valores específicos (ex.: 48 → 21
   → 16 contas; IDs exatos bloqueados) e **relações causais** (bloqueio por *s*
   em *t* ⇒ grupo menor em *s* em *t*+1). Não comparam com um roteiro.
 - Os testes de integração exigem que a propriedade seja exercitada pelo menos 3
   vezes, para não passarem por vacuidade.
-- **Quebra proposital:** `python verificar_mutacoes.py` aplica 13 defeitos nas
-  regras dos agentes, do ambiente e das métricas. Os 13 foram detectados (a
-  suíte falhou em cada um), e o código original voltou a passar com 70 testes.
+- **Quebra proposital:** `python verificar_mutacoes.py` aplica 16 defeitos nas
+  regras dos agentes, do ambiente e das métricas. Os 16 foram detectados (a
+  suíte falhou em cada um), e o código original voltou a passar com 76 testes.
 
 ## 12. Divisão de tarefas
 
@@ -333,7 +348,7 @@ Cada integrante preenche a própria linha depois que o trabalho entra na branch
 | Integrante | O que fez | Arquivos | Commits |
 |---|---|---|---|
 | Felipe | _a preencher_ | | |
-| Rafael | _a preencher_ | | |
+| Rafael | Orçamento do scalper que acompanha o lucro (`fracao_reinvestida`), com testes escritos antes do código, 3 mutações novas, 2 cenários e análise nas seções 9 e 10 | `scalper.py`, `test_scalper.py`, `config.toml`; ajustes em `config.py`, `test_config.py`, `test_relatorio_e_sensibilidade.py` e `verificar_mutacoes.py` | `6b37504` |
 | Eduardo | Modo "reter para revisão" da plataforma (T1 §3.3, rodada 3), com testes escritos antes do código, 3 mutações novas, cenário de comparação e análise nas seções 9 e 10 | `plataforma.py`, `tests/test_modo_reter.py`, `config.toml`; ajustes em `ambiente.py`, `config.py`, `modelos.py`, `rodadas.py` e `verificar_mutacoes.py` | `acce806`, `a97d382` |
 | Lucas | _a preencher_ | | |
 
@@ -353,3 +368,7 @@ seguindo o `CLAUDE.md`. Os testes foram rodados antes da implementação e
 falharam. Dois deles passavam por engano (a mensagem esperada era genérica) e
 foram corrigidos até falharem. Depois, a suíte e o `verificar_mutacoes.py`
 foram executados, com 3 mutações novas para as regras do modo.
+
+**Rafael (orçamento que acompanha o lucro):** a implementação e o texto das seções
+9 e 10 foram feitos com o Claude Code, seguindo o `CLAUDE.md`. A validação foi
+concluída com a suíte de testes e o `verificar_mutacoes.py`.

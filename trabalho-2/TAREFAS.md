@@ -9,7 +9,7 @@ entrega.** Dúvidas sobre o modelo: ler `README.md` (seções 4–5) e
 - [x] Interação escolhida (ameaça A1 do T1) e simplificações aprovadas
 - [x] `CLAUDE.md` na raiz (regras de teste — leitura obrigatória)
 - [x] Base do simulador: ambiente, scalper, plataforma, rodadas, relatório, sensibilidade
-- [x] 70 testes passando; 13/13 mutações detectadas (`verificar_mutacoes.py`)
+- [x] 76 testes passando; 16/16 mutações detectadas (`verificar_mutacoes.py`)
 - [x] Evidências geradas em `resultados/` e análise no `README.md` (seções 8–10)
 - [ ] Contribuição individual de cada integrante (abaixo)
 - [ ] Revisão cruzada (abaixo)
@@ -55,14 +55,14 @@ Dono de: `modelos.py`, `config.py`, `ambiente.py`, `config.toml`.
 
 Dono de: `scalper.py` (e coautor de `sensibilidade.py`).
 
-- [ ] **Orçamento que acompanha o lucro.** Parâmetro `scalper.fracao_reinvestida`
+- [x] **Orçamento que acompanha o lucro.** Parâmetro `scalper.fracao_reinvestida`
       (0 = comportamento atual). Orçamento da rodada = `orcamento` + fração do
       lucro da rodada anterior (nunca abaixo de `orcamento`).
   - Testes: após lucro de 6000 com fração 0.5, o número de contas sobe para o
     valor calculado à mão; com 0, nada muda.
   - Verificar se o cenário "ágio alto" deixa de ser igual à base (era uma
     limitação no README §10 — atualizar o texto).
-- [ ] Revisar o PR do **Eduardo**.
+- [x] Revisar o PR do **Eduardo**.
 - [ ] Fala no vídeo: regras do scalper e adaptação (rodadas 3–5 da tabela §8).
 
 ## Eduardo — agente plataforma
