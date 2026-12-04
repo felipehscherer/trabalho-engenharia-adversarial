@@ -9,7 +9,7 @@ entrega.** Dúvidas sobre o modelo: ler `README.md` (seções 4–5) e
 - [x] Interação escolhida (ameaça A1 do T1) e simplificações aprovadas
 - [x] `CLAUDE.md` na raiz (regras de teste — leitura obrigatória)
 - [x] Base do simulador: ambiente, scalper, plataforma, rodadas, relatório, sensibilidade
-- [x] 61 testes passando; 10/10 mutações detectadas (`verificar_mutacoes.py`)
+- [x] 70 testes passando; 13/13 mutações detectadas (`verificar_mutacoes.py`)
 - [x] Evidências geradas em `resultados/` e análise no `README.md` (seções 8–10)
 - [ ] Contribuição individual de cada integrante (abaixo)
 - [ ] Revisão cruzada (abaixo)

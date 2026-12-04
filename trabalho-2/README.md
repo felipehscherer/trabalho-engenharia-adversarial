@@ -325,6 +325,18 @@ O que falta fazer, por integrante, está no checklist [`TAREFAS.md`](TAREFAS.md)
 | Sensibilidade e análise | Rafael e Eduardo | `sensibilidade.py`, seções 8–10 | `test_relatorio_e_sensibilidade.py` | Orquestrador | Análise (15) |
 | Vídeo | Todos | Cada um explica o próprio módulo e narra uma fase da tabela da seção 8 | — | Resultados | Demonstração (15) |
 
+### Contribuições individuais
+
+Cada integrante preenche a própria linha depois que o trabalho entra na branch
+`trabalho-2`.
+
+| Integrante | O que fez | Arquivos | Commits |
+|---|---|---|---|
+| Felipe | _a preencher_ | | |
+| Rafael | _a preencher_ | | |
+| Eduardo | Modo "reter para revisão" da plataforma (T1 §3.3, rodada 3), com testes escritos antes do código, 3 mutações novas, cenário de comparação e análise nas seções 9 e 10 | `plataforma.py`, `tests/test_modo_reter.py`, `config.toml`; ajustes em `ambiente.py`, `config.py`, `modelos.py`, `rodadas.py` e `verificar_mutacoes.py` | `acce806`, `a97d382` |
+| Lucas | _a preencher_ | | |
+
 ## 13. Declaração de uso de IA
 
 A implementação, os testes e esta documentação foram produzidos com apoio do
