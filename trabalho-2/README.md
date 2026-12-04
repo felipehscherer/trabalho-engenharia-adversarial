@@ -59,7 +59,7 @@ Requer Python 3.11+ e `pytest` (nenhuma outra dependência).
 
 ```bash
 cd trabalho-2
-python -m pytest                       # 61 testes
+python -m pytest                       # 70 testes
 python -m simulador                    # 12 rodadas com config.toml -> resultados/
 python -m simulador --sensibilidade    # também gera resultados/sensibilidade.md
 python -m simulador --rodadas 3        # mínimo do enunciado
@@ -127,8 +127,8 @@ Regras de decisão:
 
 | | |
 |---|---|
-| **Objetivo** | Entregar o estoque a legítimos com pouco custo de defesa e poucos falsos positivos (utilidade = ingressos legítimos − custo dos sinais − penalidade × falsos positivos) |
-| **Ações** | Ligar ou desligar os sinais `cartao` e `dispositivo`; ajustar o limiar *k* (grupos com ≥ *k* contas no mesmo atributo são bloqueados) |
+| **Objetivo** | Entregar o estoque a legítimos com pouco custo de defesa e poucos falsos positivos (utilidade = ingressos legítimos − custo dos sinais − custo das revisões − penalidade × falsos positivos) |
+| **Ações** | Ligar ou desligar os sinais `cartao` e `dispositivo`; ajustar o limiar *k* (grupos com ≥ *k* contas no mesmo atributo são sinalizados). O `modo` define o que acontece com a conta sinalizada: `bloquear` (barrada na fila) ou `reter` (compra retida para revisão) |
 | **Observa** | Ingressos vistos na revenda (amostra de 60%); contestações de bloqueados legítimos, por sinal; quantos bloqueios cada sinal fez |
 
 Regras de decisão, aplicadas nesta ordem após cada rodada:
@@ -140,6 +140,12 @@ Regras de decisão, aplicadas nesta ordem após cada rodada:
 3. **Sinal sem bloquear ninguém por 2 rodadas → `relaxar`:** desliga o sinal
    para poupar custo (jogo de inspeção, T1 §3.2).
 4. Senão → **`manter`**.
+
+**Modo "reter para revisão"** (T1 §3.3, rodada 3): em vez de barrar a conta
+sinalizada, a plataforma retém a compra e a revisa. A do scalper é cancelada
+(ele vê o mesmo desfecho e o mesmo sinal que veria num bloqueio); a do legítimo
+é liberada, sem contestação. Cada compra revisada custa `custo_revisao` na
+utilidade. Sem contestações, a regra 1 nunca dispara nesse modo.
 
 ### Ambiente
 
@@ -188,6 +194,8 @@ lado. Um teste falha se algum valor ficar sem comentário.
 | `plataforma.rodadas_ociosas_para_relaxar` | 2 | Não pagar por defesa que não está sendo usada |
 | `plataforma.custo_por_sinal` | 5 | Custo, só para a métrica de utilidade |
 | `plataforma.penalidade_falso_positivo` | 2 | Peso de cada legítimo bloqueado, só para a métrica de utilidade |
+| `plataforma.modo` | `bloquear` | Comportamento do T1 §3.4; `reter` é comparado como cenário |
+| `plataforma.custo_revisao` | 1 | Metade da penalidade por falso positivo: o legítimo recebe o ingresso, mas a análise manual não é de graça |
 
 ## 8. Resultados da execução base
 
@@ -230,6 +238,7 @@ Gerada com `python -m simulador --sensibilidade` (completa em
 | revenda pouco visível (10%) | igual à plataforma fixa | 545 | 433 | 0 |
 | cartão barato (5) | 2 · 52 · 0 · 50 · 0 · 43 · 40 · 2 · 48 · 2 · 36 · 46 | 321 | 281 | 36 |
 | outra semente (7) | 2 · 49 · 0 · 34 · 0 · 32 · 34 · 0 · 34 · 0 · 28 · 26 | 239 | 203 | 36 |
+| reter para revisão | 2 · 50 · 0 · 36 · 0 · 26 · 34 · 0 · 34 · 30 · 0 · 0 | 212 | 150 | 0 |
 
 **O que muda com os valores:**
 - **Adaptação da plataforma:** sem ela, o scalper leva 2,3× mais ingressos
@@ -250,6 +259,14 @@ Gerada com `python -m simulador --sensibilidade` (completa em
   efeito (321 ingressos).
 - **Acaso:** com outra semente, o padrão é o mesmo (239 contra 236). A dinâmica
   vem das regras, não da sorte da fila.
+- **Reter em vez de bloquear:** sem falso positivo, não há contestação, e o
+  freio que segurava a plataforma some. Na rodada 8 ela chega a cartão ≥ 2,
+  retém 9 famílias e as libera, em vez de afrouxar. A partir da rodada 11
+  mantém os dois sinais em ≥ 2 e zera o scalper (212 ingressos contra 236;
+  150 legítimos sem ingresso contra 200). O custo muda de lugar: são 221
+  revisões no total, e a utilidade cai de 723 para 629, porque as mesmas 18
+  contas de famílias são revisadas a cada rodada. O atrito sai do comprador e
+  vira custo operacional da plataforma.
 
 ## 10. Limitações e melhorias
 
@@ -260,8 +277,12 @@ Gerada com `python -m simulador --sensibilidade` (completa em
   não muda a escala.
 - O scalper decide só pela margem da próxima rodada. Ele não considera o lucro
   acumulado, então com ágio baixo volta a atacar mesmo tendo prejuízo total.
-- A plataforma não usa retenção pós-compra (T1 §3.3, rodada 3): o bloqueio é
-  imediato, e todo legítimo bloqueado contesta.
+- No modo `bloquear`, todo legítimo bloqueado contesta. No modo `reter`, a
+  revisão é perfeita: sempre acerta quem é scalper e nunca atrasa o legítimo.
+  É o caso mais otimista para a plataforma; na prática a revisão erra e demora.
+- No modo `reter`, a plataforma não usa o custo das revisões para decidir. Ela
+  continua revisando as mesmas famílias, rodada após rodada, mesmo com a
+  utilidade em queda.
 - A mensagem de bloqueio revela o sinal exato. Isso é deliberado, para modelar
   o vazamento de informação do T1 §3.4, mas é o cenário mais favorável ao
   scalper.
@@ -271,7 +292,8 @@ Gerada com `python -m simulador --sensibilidade` (completa em
   cliques.
 
 **Melhorias possíveis:**
-- Modo "reter para revisão" em vez de bloquear.
+- No modo `reter`, uma regra que afrouxa quando a revisão de legítimos fica
+  cara, ou que guarda quem já foi liberado para não revisá-lo de novo.
 - Orçamento que acompanha o lucro.
 - Scalper com sondas parciais (testar um subgrupo antes de arriscar todas as
   contas).
@@ -280,15 +302,15 @@ Gerada com `python -m simulador --sensibilidade` (completa em
 
 ## 11. Testes
 
-- **61 testes** em [`tests/`](tests/), escritos antes do código, conforme o
+- **70 testes** em [`tests/`](tests/), escritos antes do código, conforme o
   [`CLAUDE.md`](../CLAUDE.md). Eles verificam valores específicos (ex.: 48 → 21
   → 16 contas; IDs exatos bloqueados) e **relações causais** (bloqueio por *s*
   em *t* ⇒ grupo menor em *s* em *t*+1). Não comparam com um roteiro.
 - Os testes de integração exigem que a propriedade seja exercitada pelo menos 3
   vezes, para não passarem por vacuidade.
-- **Quebra proposital:** `python verificar_mutacoes.py` aplica 10 defeitos nas
-  regras dos agentes e do ambiente. Os 10 foram detectados (a suíte falhou em
-  cada um), e o código original voltou a passar com 61 testes.
+- **Quebra proposital:** `python verificar_mutacoes.py` aplica 13 defeitos nas
+  regras dos agentes, do ambiente e das métricas. Os 13 foram detectados (a
+  suíte falhou em cada um), e o código original voltou a passar com 70 testes.
 
 ## 12. Divisão de tarefas
 
@@ -312,3 +334,10 @@ verificação foi feita pela execução da suíte de testes e pela quebra
 proposital do código (seção 11). Cada integrante deve revisar e saber explicar o
 próprio módulo e o ciclo completo. Os integrantes devem confirmar esta declaração
 antes da entrega.
+
+**Eduardo (modo "reter para revisão"):** os testes, a implementação, o cenário
+de comparação e o texto das seções 9 e 10 foram escritos com o Claude Code,
+seguindo o `CLAUDE.md`. Os testes foram rodados antes da implementação e
+falharam. Dois deles passavam por engano (a mensagem esperada era genérica) e
+foram corrigidos até falharem. Depois, a suíte e o `verificar_mutacoes.py`
+foram executados, com 3 mutações novas para as regras do modo.

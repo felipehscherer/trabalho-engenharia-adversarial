@@ -13,6 +13,7 @@ Cada linha é a simulação inteira com uma alteração nas hipóteses de `confi
 | revenda pouco visível | venda.prob_revenda_detectada = 0.1 | 2 · 50 · 46 · 52 · 54 · 49 · 47 · 51 · 48 · 44 · 50 · 52 | 545 | 433 | 0 | 0 | 0 | 65250 | 111111111111 |
 | cartão barato | scalper.custo_cartao = 5.0 | 2 · 52 · 0 · 50 · 0 · 43 · 40 · 2 · 48 · 2 · 36 · 46 | 321 | 281 | 36 | 161 | 0 | 31745 | 112222222222 |
 | outra semente | simulacao.semente = 7 | 2 · 49 · 0 · 34 · 0 · 32 · 34 · 0 · 34 · 0 · 28 · 26 | 239 | 203 | 36 | 111 | 0 | 19740 | 112222222222 |
+| reter para revisão | plataforma.modo = reter | 2 · 50 · 0 · 36 · 0 · 26 · 34 · 0 · 34 · 30 · 0 · 0 | 212 | 150 | 0 | 131 | 0 | 15630 | 112222222222 |
 
 ## Motivo de cada cenário
 
@@ -25,3 +26,4 @@ Cada linha é a simulação inteira com uma alteração nas hipóteses de `confi
 - **revenda pouco visível:** Plataforma enxerga só 10% da revenda: reage tarde ou não reage.
 - **cartão barato:** Diversificar cartões custa pouco: a defesa por cartão perde efeito.
 - **outra semente:** Mesmos valores, outra ordem de fila: separa o efeito das regras do acaso.
+- **reter para revisão:** T1 §3.3, rodada 3: compra suspeita fica retida; o legítimo não é barrado, mas cada revisão custa.

@@ -69,7 +69,7 @@ Dono de: `scalper.py` (e coautor de `sensibilidade.py`).
 
 Dono de: `plataforma.py` (e coautor de `sensibilidade.py`).
 
-- [ ] **Modo "reter para revisão"** (T1 §3.3, rodada 3). Parâmetro
+- [x] **Modo "reter para revisão"** (T1 §3.3, rodada 3). Parâmetro
       `plataforma.modo` = `"bloquear"` (atual) ou `"reter"`. No modo reter, as
       compras suspeitas ficam retidas: as do scalper são canceladas e as de
       legítimos liberadas após revisão, sem contestação, mas com custo
