@@ -10,7 +10,7 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from simulador.modelos import SINAIS
+from simulador.modelos import MODOS, SINAIS
 
 CAMINHO_PADRAO = Path(__file__).resolve().parent.parent / "config.toml"
 
@@ -52,6 +52,8 @@ def validar(cfg: dict[str, Any]) -> None:
         len(plat["ordem_dos_sinais"]) > 0 and set(plat["ordem_dos_sinais"]) <= set(SINAIS),
         f"plataforma.ordem_dos_sinais só aceita {SINAIS}",
     )
+    _exigir(plat["modo"] in MODOS, f"plataforma.modo deve ser um de {MODOS}")
+    _exigir(plat["custo_revisao"] >= 0, "plataforma.custo_revisao deve ser >= 0")
 
 
 def _exigir(condicao: bool, mensagem: str) -> None:

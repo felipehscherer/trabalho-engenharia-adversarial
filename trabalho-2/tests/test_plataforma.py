@@ -14,6 +14,8 @@ def cfg_plat(**alteracoes):
         "custo_por_sinal": 5.0,
         "penalidade_falso_positivo": 2.0,
         "adaptativa": True,
+        "modo": "bloquear",
+        "custo_revisao": 1.0,
     }
     plataforma.update(alteracoes)
     return {"plataforma": plataforma}

@@ -32,7 +32,7 @@ def executar_simulacao(cfg: dict[str, Any]) -> list[dict[str, Any]]:
 
         contas = legitimos + ambiente.criar_contas_scalper(estrategia)
         bloqueios = plataforma.detectar(ambiente.pedidos_visiveis(contas))
-        desfechos = ambiente.executar_venda(cfg, rodada, contas, bloqueios)
+        desfechos = ambiente.executar_venda(cfg, rodada, contas, bloqueios, plataforma.modo)
 
         obs_s = ambiente.observacao_scalper(desfechos)
         obs_p = ambiente.observacao_plataforma(cfg, rodada, desfechos)
@@ -54,7 +54,7 @@ def executar_simulacao(cfg: dict[str, Any]) -> list[dict[str, Any]]:
                 "regra": decisao_plataforma.regra,
                 "motivo": decisao_plataforma.motivo,
             },
-            "resultado": _resultado(desfechos),
+            "resultado": _resultado(desfechos, plataforma.modo),
             "observacao_scalper": _resumo_obs_scalper(obs_s),
             "observacao_plataforma": asdict(obs_p),
             "adaptacao": {"scalper": asdict(adapt_s), "plataforma": asdict(adapt_p)},
@@ -64,7 +64,7 @@ def executar_simulacao(cfg: dict[str, Any]) -> list[dict[str, Any]]:
     return registros
 
 
-def _resultado(desfechos) -> dict[str, Any]:
+def _resultado(desfechos, modo) -> dict[str, Any]:
     legit = [d for d in desfechos if d.origem == "legitimo"]
     scalp = [d for d in desfechos if d.origem == "scalper"]
     return {
@@ -73,6 +73,8 @@ def _resultado(desfechos) -> dict[str, Any]:
         "legitimos_sem_ingresso": sum(d.status != "comprou" for d in legit),
         "falsos_positivos": sum(d.status == "bloqueado" for d in legit),
         "contas_scalper_bloqueadas": sum(d.status == "bloqueado" for d in scalp),
+        "legitimos_retidos": sum(d.motivo_bloqueio is not None and d.status != "bloqueado" for d in legit),
+        "contas_revisadas": sum(d.motivo_bloqueio is not None for d in desfechos) if modo == "reter" else 0,
     }
 
 
@@ -86,15 +88,17 @@ def _resumo_obs_scalper(obs) -> dict[str, Any]:
 
 
 def _metricas(cfg, estrategia, desfechos, limiares) -> dict[str, float]:
-    res = _resultado(desfechos)
     plat = cfg["plataforma"]
+    res = _resultado(desfechos, plat["modo"])
     custo = custo_estrategia(estrategia, cfg)
     custo_defesa = len(limiares) * plat["custo_por_sinal"]
+    custo_revisao = res["contas_revisadas"] * plat["custo_revisao"]
     return {
         "custo_scalper": custo,
         "lucro_scalper": res["ingressos_scalper"] * cfg["scalper"]["agio_por_ingresso"] - custo,
         "custo_defesa": custo_defesa,
-        "utilidade_plataforma": res["ingressos_legitimos"] - custo_defesa
+        "custo_revisao": custo_revisao,
+        "utilidade_plataforma": res["ingressos_legitimos"] - custo_defesa - custo_revisao
         - res["falsos_positivos"] * plat["penalidade_falso_positivo"],
     }
 

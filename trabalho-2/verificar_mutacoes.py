@@ -29,13 +29,20 @@ MUTACOES = [
      "scalper: nunca recua com margem negativa"),
     ("simulador/scalper.py", "alvo = atual * 2 if lembrado is None else min(atual * 2, lembrado[0] - 1)",
      "alvo = atual * 2", "scalper: ignora a memória de bloqueio"),
-    ("simulador/ambiente.py", "if conta.id in bloqueios:", "if False:",
+    ("simulador/ambiente.py", "if conta.id in bloqueios and (modo == \"bloquear\" or conta.origem == \"scalper\"):",
+     "if False:",
      "ambiente: ignora os bloqueios da plataforma"),
     ("simulador/ambiente.py", "if d.origem == \"legitimo\":\n                contestacoes",
      "if True:\n                contestacoes", "ambiente: scalper também contesta"),
     ("simulador/ambiente.py", "random.Random(f\"{cfg['simulacao']['semente']}-{rodada}-fila\").shuffle(fila)",
      "random.Random(f\"{cfg['simulacao']['semente']}-fila\").shuffle(fila)",
      "ambiente: ordem da fila não depende da rodada"),
+    ("simulador/ambiente.py", "if conta.id in bloqueios and (modo == \"bloquear\" or conta.origem == \"scalper\"):",
+     "if conta.id in bloqueios:", "ambiente: modo reter barra o legítimo como no bloquear"),
+    ("simulador/ambiente.py", "if d.motivo_bloqueio:", "if d.status == \"bloqueado\":",
+     "ambiente: legítimo retido e liberado não conta como sinalizado"),
+    ("simulador/rodadas.py", "res[\"ingressos_legitimos\"] - custo_defesa - custo_revisao",
+     "res[\"ingressos_legitimos\"] - custo_defesa", "rodadas: custo de revisão fora da utilidade"),
 ]
 
 

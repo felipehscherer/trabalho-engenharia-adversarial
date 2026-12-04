@@ -11,6 +11,12 @@ Regras de adaptação, avaliadas nesta ordem após cada rodada:
    baixa o maior limiar acima do piso; se não houver, SEM_ALAVANCA.
 3. sinal sem bloquear ninguém por N rodadas -> RELAXAR (desliga, poupa custo).
 4. caso contrário         -> MANTER.
+
+Modo (o que acontece com a conta sinalizada):
+- "bloquear": barrada na fila; o legítimo barrado contesta (regra 1).
+- "reter": compra retida para revisão (T1 §3.3, rodada 3). O scalper é
+  cancelado e o legítimo é liberado, sem contestação, mas cada revisão custa
+  `custo_revisao` na utilidade. Sem contestação, a regra 1 não dispara.
 """
 from __future__ import annotations
 
@@ -23,6 +29,7 @@ from simulador.modelos import Decisao, ObservacaoPlataforma, PedidoVisivel
 class Plataforma:
     def __init__(self, cfg: dict[str, Any]):
         self.cfg = cfg["plataforma"]
+        self.modo: str = self.cfg["modo"]
         self.limiares: dict[str, int] = {}
         self.pisos = {s: self.cfg["limiar_minimo"] for s in self.cfg["ordem_dos_sinais"]}
         self.rodadas_ociosas = {s: 0 for s in self.cfg["ordem_dos_sinais"]}

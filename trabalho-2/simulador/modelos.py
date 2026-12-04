@@ -8,6 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 SINAIS = ("cartao", "dispositivo")
+MODOS = ("bloquear", "reter")
 
 
 @dataclass(frozen=True)

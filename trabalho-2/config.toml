@@ -84,6 +84,15 @@ custo_por_sinal = 5.0
 penalidade_falso_positivo = 2.0
 # false = plataforma fica sempre em B1 (usado no experimento contrafactual).
 adaptativa = true
+# O que acontece com a conta sinalizada. "bloquear": barrada na fila (o
+# legítimo fica sem ingresso e contesta). "reter": a compra fica retida para
+# revisão (T1 §3.3, rodada 3); a do scalper é cancelada e a do legítimo,
+# liberada, sem contestação.
+modo = "bloquear"
+# Custo, em pontos de utilidade, de revisar cada compra retida (só no modo
+# "reter"). Metade da penalidade por falso positivo: o legítimo recebe o
+# ingresso, mas a análise manual não é de graça.
+custo_revisao = 1.0
 
 # =====================================================================
 # CENÁRIOS DA ANÁLISE DE SENSIBILIDADE
@@ -134,3 +143,8 @@ alteracoes = { "scalper.custo_cartao" = 5.0 }
 nome = "outra semente"
 motivo = "Mesmos valores, outra ordem de fila: separa o efeito das regras do acaso."
 alteracoes = { "simulacao.semente" = 7 }
+
+[[cenario]]
+nome = "reter para revisão"
+motivo = "T1 §3.3, rodada 3: compra suspeita fica retida; o legítimo não é barrado, mas cada revisão custa."
+alteracoes = { "plataforma.modo" = "reter" }

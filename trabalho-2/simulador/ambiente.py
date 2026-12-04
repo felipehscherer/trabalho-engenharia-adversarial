@@ -52,23 +52,27 @@ def pedidos_visiveis(contas: list[Conta]) -> list[PedidoVisivel]:
 
 
 def executar_venda(
-    cfg: dict[str, Any], rodada: int, contas: list[Conta], bloqueios: dict[str, str]
+    cfg: dict[str, Any], rodada: int, contas: list[Conta], bloqueios: dict[str, str], modo: str = "bloquear"
 ) -> list[Desfecho]:
-    """Processa a fila (ordem sorteada com a semente) e devolve os desfechos na ordem da fila."""
+    """Processa a fila (ordem sorteada com a semente) e devolve os desfechos na ordem da fila.
+
+    No modo "reter", a revisão usa a origem real da conta: o scalper é cancelado
+    e o legítimo compra normalmente, guardando o sinal que o reteve.
+    """
     venda = cfg["venda"]
     fila = list(contas)
     random.Random(f"{cfg['simulacao']['semente']}-{rodada}-fila").shuffle(fila)
     estoque = venda["estoque"]
     desfechos = []
     for conta in fila:
-        if conta.id in bloqueios:
+        if conta.id in bloqueios and (modo == "bloquear" or conta.origem == "scalper"):
             desfechos.append(Desfecho(conta.id, conta.origem, "bloqueado", 0, bloqueios[conta.id]))
             continue
         desejado = venda["limite_por_cpf"] if conta.origem == "scalper" else 1
         comprados = min(desejado, estoque)
         estoque -= comprados
         status = "comprou" if comprados > 0 else "esgotado"
-        desfechos.append(Desfecho(conta.id, conta.origem, status, comprados, None))
+        desfechos.append(Desfecho(conta.id, conta.origem, status, comprados, bloqueios.get(conta.id)))
     return desfechos
 
 
@@ -85,8 +89,9 @@ def observacao_plataforma(cfg: dict[str, Any], rodada: int, desfechos: list[Desf
     contestacoes = {s: 0 for s in SINAIS}
     bloqueios = {s: 0 for s in SINAIS}
     for d in desfechos:
-        if d.status == "bloqueado":
+        if d.motivo_bloqueio:
             bloqueios[d.motivo_bloqueio] += 1
+        if d.status == "bloqueado":
             if d.origem == "legitimo":
                 contestacoes[d.motivo_bloqueio] += 1
     return ObservacaoPlataforma(revenda, contestacoes, bloqueios)
