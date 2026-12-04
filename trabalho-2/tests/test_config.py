@@ -57,3 +57,9 @@ def test_todo_parametro_tem_comentario_explicando_o_motivo():
             if not anterior.startswith("#"):
                 sem_comentario.append(linha)
     assert sem_comentario == []
+
+
+@pytest.mark.parametrize("fracao", [-0.1, 1.1])
+def test_fracao_reinvestida_fora_de_0_a_1_e_rejeitada(fracao):
+    with pytest.raises(ConfigInvalida, match="fracao_reinvestida deve estar entre 0 e 1"):
+        aplicar_alteracoes(carregar_config(), {"scalper.fracao_reinvestida": fracao})

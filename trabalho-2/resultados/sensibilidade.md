@@ -14,6 +14,8 @@ Cada linha é a simulação inteira com uma alteração nas hipóteses de `confi
 | cartão barato | scalper.custo_cartao = 5.0 | 2 · 52 · 0 · 50 · 0 · 43 · 40 · 2 · 48 · 2 · 36 · 46 | 321 | 281 | 36 | 161 | 0 | 31745 | 112222222222 |
 | outra semente | simulacao.semente = 7 | 2 · 49 · 0 · 34 · 0 · 32 · 34 · 0 · 34 · 0 · 28 · 26 | 239 | 203 | 36 | 111 | 0 | 19740 | 112222222222 |
 | reter para revisão | plataforma.modo = reter | 2 · 50 · 0 · 36 · 0 · 26 · 34 · 0 · 34 · 30 · 0 · 0 | 212 | 150 | 0 | 131 | 0 | 15630 | 112222222222 |
+| reinvestimento | scalper.fracao_reinvestida = 0.5 | 2 · 56 · 0 · 0 · 34 · 0 · 0 · 26 · 50 · 0 · 28 · 0 | 196 | 180 | 36 | 271 | 0 | 6150 | 112222222222 |
+| ágio alto com reinvestimento | scalper.agio_por_ingresso = 400.0, scalper.fracao_reinvestida = 0.5 | 2 · 61 · 0 · 36 · 0 · 0 · 28 · 60 · 0 · 30 · 0 · 28 | 245 | 219 | 36 | 261 | 0 | 70160 | 112222222222 |
 
 ## Motivo de cada cenário
 
@@ -27,3 +29,5 @@ Cada linha é a simulação inteira com uma alteração nas hipóteses de `confi
 - **cartão barato:** Diversificar cartões custa pouco: a defesa por cartão perde efeito.
 - **outra semente:** Mesmos valores, outra ordem de fila: separa o efeito das regras do acaso.
 - **reter para revisão:** T1 §3.3, rodada 3: compra suspeita fica retida; o legítimo não é barrado, mas cada revisão custa.
+- **reinvestimento:** O scalper põe metade do lucro da rodada anterior no orçamento da seguinte.
+- **ágio alto com reinvestimento:** Com reinvestimento, o ágio passa a influir na escala do ataque, e não só no lucro.

@@ -23,6 +23,7 @@ def cfg_sc(**alteracoes):
         "rodadas_para_reagrupar": 2,
         "memoria_de_bloqueio": 4,
         "adaptativo": True,
+        "fracao_reinvestida": 0.0,
     }
     scalper.update(alteracoes)
     return {"venda": {"limite_por_cpf": 2}, "scalper": scalper}
@@ -145,3 +146,31 @@ def test_scalper_nao_adaptativo_mantem_o_agrupamento():
     rodar(s, 1, "comprou")
     rodar(s, 2, "bloqueado", "cartao")
     assert s.decidir(3)[0] == Estrategia(48, 48, 48)
+
+
+def scalper_isolado_apos_venda(**alteracoes):
+    """16 contas isoladas (custo 1440) compram 32 ingressos a 232,5: lucro 7440 - 1440 = 6000."""
+    s = Scalper(cfg_sc(agio_por_ingresso=232.5, **alteracoes))
+    s.tamanho = {"cartao": 1, "dispositivo": 1}
+    estrategia = Estrategia(16, 1, 1)
+    s.observar(2, estrategia, observacao(estrategia, "comprou"))
+    return s
+
+
+def test_lucro_reinvestido_aumenta_o_orcamento_e_o_numero_de_contas():
+    estrategia, decisao = scalper_isolado_apos_venda(fracao_reinvestida=0.5).decidir(3)
+    assert estrategia == Estrategia(50, 1, 1)   # (1500 + 0,5 * 6000) / 90 = 50
+    assert "orçamento 4500 = 1500 + 50% do lucro 6000" in decisao.motivo
+
+
+def test_sem_fracao_reinvestida_o_orcamento_nao_muda():
+    estrategia, decisao = scalper_isolado_apos_venda().decidir(3)
+    assert estrategia == Estrategia(16, 1, 1)
+    assert "orçamento 4500" not in decisao.motivo
+
+
+def test_so_o_lucro_da_rodada_anterior_conta_e_prejuizo_nao_reduz_o_orcamento():
+    s = scalper_isolado_apos_venda(fracao_reinvestida=0.5)
+    estrategia = rodar(s, 3, "bloqueado", "cartao")     # 50 contas barradas: lucro -4500
+    assert estrategia == Estrategia(50, 1, 1)
+    assert s.decidir(4)[0] == Estrategia(16, 1, 1)      # volta ao orçamento base, nunca abaixo

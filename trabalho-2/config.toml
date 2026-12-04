@@ -47,6 +47,9 @@ custo_dispositivo = 20.0
 # Orçamento por abertura. Limita quantas contas o scalper consegue manter e
 # faz a diversificação reduzir a escala do ataque.
 orcamento = 1500.0
+# Fração do lucro da rodada anterior somada ao orçamento (prejuízo não reduz o
+# base). 0 = orçamento fixo; 0.5 é comparado nos cenários.
+fracao_reinvestida = 0.0
 # Teto de contas/CPFs de terceiros disponíveis.
 max_contas = 60
 # Primeira abertura funciona como sonda (T1 §3.3, rodada 1): compra comum.
@@ -148,3 +151,13 @@ alteracoes = { "simulacao.semente" = 7 }
 nome = "reter para revisão"
 motivo = "T1 §3.3, rodada 3: compra suspeita fica retida; o legítimo não é barrado, mas cada revisão custa."
 alteracoes = { "plataforma.modo" = "reter" }
+
+[[cenario]]
+nome = "reinvestimento"
+motivo = "O scalper põe metade do lucro da rodada anterior no orçamento da seguinte."
+alteracoes = { "scalper.fracao_reinvestida" = 0.5 }
+
+[[cenario]]
+nome = "ágio alto com reinvestimento"
+motivo = "Com reinvestimento, o ágio passa a influir na escala do ataque, e não só no lucro."
+alteracoes = { "scalper.agio_por_ingresso" = 400.0, "scalper.fracao_reinvestida" = 0.5 }

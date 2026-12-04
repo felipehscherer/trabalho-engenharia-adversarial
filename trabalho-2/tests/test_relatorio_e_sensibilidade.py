@@ -44,6 +44,12 @@ def test_agio_baixo_faz_o_scalper_recuar(cenarios):
     assert "recuar" not in [r["scalper"]["regra"] for r in cenarios["base"]["registros"]]
 
 
+def test_reinvestimento_faz_o_agio_alto_deixar_de_ser_igual_a_base(cenarios):
+    serie = lambda nome: cenarios[nome]["resumo"]["serie_scalper"]
+    assert serie("ágio alto") == serie("base")
+    assert serie("ágio alto com reinvestimento") != serie("ágio alto")
+
+
 def test_tabela_de_sensibilidade_lista_todos_os_cenarios(cenarios):
     texto = tabela_sensibilidade(list(cenarios.values()))
     for nome in cenarios:

@@ -52,6 +52,7 @@ def validar(cfg: dict[str, Any]) -> None:
         len(plat["ordem_dos_sinais"]) > 0 and set(plat["ordem_dos_sinais"]) <= set(SINAIS),
         f"plataforma.ordem_dos_sinais só aceita {SINAIS}",
     )
+    _exigir(0.0 <= cfg["scalper"]["fracao_reinvestida"] <= 1.0, "scalper.fracao_reinvestida deve estar entre 0 e 1")
     _exigir(plat["modo"] in MODOS, f"plataforma.modo deve ser um de {MODOS}")
     _exigir(plat["custo_revisao"] >= 0, "plataforma.custo_revisao deve ser >= 0")
 

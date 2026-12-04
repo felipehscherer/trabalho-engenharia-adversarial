@@ -16,7 +16,9 @@ Regras de decisão:
 - N rodadas sem bloqueio em s -> REAGRUPAR (dobra o grupo para economizar),
   sem chegar ao tamanho bloqueado que ainda lembra;
 - escolhe o maior número de contas que cabe no orçamento; se a margem
-  esperada por conta for <= 0, RECUA para compra comum (A1).
+  esperada por conta for <= 0, RECUA para compra comum (A1);
+- orçamento da rodada = base + fração do lucro da rodada anterior
+  (prejuízo não reduz o base).
 """
 from __future__ import annotations
 
@@ -50,6 +52,8 @@ class Scalper:
         self.bloqueio_lembrado: dict[str, tuple[int, int] | None] = {s: None for s in SINAIS}  # (tamanho, rodada)
         self.rodadas_sem_bloqueio = {s: 0 for s in SINAIS}
         self.taxa_sucesso = 1.0
+        self.lucro_anterior = 0.0
+        self.orcamento = self.sc["orcamento"]
         self.ultima_adaptacao = Decisao("inicial", "sem observações ainda")
 
     # ------------------------------------------------------------- decisão
@@ -73,6 +77,10 @@ class Scalper:
                 f"<= custo por conta {custo_medio:.1f}: volta à compra comum",
             )
         margem = f"margem esperada por conta {receita - custo_medio:.1f}"
+        base = self.sc["orcamento"]
+        if self.orcamento > base:
+            margem += (f"; orçamento {self.orcamento:.0f} = {base:.0f} + "
+                       f"{self.sc['fracao_reinvestida']:.0%} do lucro {self.lucro_anterior:.0f}")
         if reagrupou:
             return estrategia, Decisao("reagrupar", f"{'; '.join(reagrupou)}; {margem}")
         return estrategia, Decisao("atacar", f"{estrategia.contas} contas no orçamento; {margem}")
@@ -101,7 +109,7 @@ class Scalper:
     def _maior_estrategia_no_orcamento(self) -> Estrategia | None:
         for n in range(self.sc["max_contas"], 1, -1):
             estrategia = self._estrategia_com(n)
-            if custo_estrategia(estrategia, self.cfg) <= self.sc["orcamento"]:
+            if custo_estrategia(estrategia, self.cfg) <= self.orcamento:
                 return estrategia
         return None
 
@@ -111,6 +119,9 @@ class Scalper:
         livres = [d for d in obs.desfechos if d.status != "bloqueado"]
         if livres:
             self.taxa_sucesso = sum(d.status == "comprou" for d in livres) / len(livres)
+        ingressos = sum(d.ingressos for d in obs.desfechos)
+        self.lucro_anterior = ingressos * self.sc["agio_por_ingresso"] - custo_estrategia(estrategia, self.cfg)
+        self.orcamento = self.sc["orcamento"] + self.sc["fracao_reinvestida"] * max(0.0, self.lucro_anterior)
 
         partes, regras = [], []
         for s in SINAIS:
