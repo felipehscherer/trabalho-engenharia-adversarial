@@ -11,7 +11,7 @@ entrega.** Dúvidas sobre o modelo: ler `README.md` (seções 4–5) e
 - [x] Base do simulador: ambiente, scalper, plataforma, rodadas, relatório, sensibilidade
 - [x] 83 testes passando; 17/17 mutações detectadas (`verificar_mutacoes.py`)
 - [x] Evidências geradas em `resultados/` e análise no `README.md` (seções 8–10)
-- [ ] Contribuição individual de cada integrante (abaixo)
+- [x] Contribuição individual de cada integrante (abaixo)
 - [ ] Revisão cruzada (abaixo)
 - [ ] Fechamento e entrega (abaixo)
 - [x] **Prazo de entrega:** 05/12/2026
@@ -77,8 +77,8 @@ Dono de: `plataforma.py` (e coautor de `sensibilidade.py`).
   - Testes: no modo reter, legítimo sinalizado termina com ingresso e não gera
     contestação; conta do scalper termina sem ingresso; o custo entra na utilidade.
   - Comparar os dois modos num cenário e comentar no README §9–10.
-- [ ] Revisar o PR do **Rafael**.
-- [ ] Fala no vídeo: regras da plataforma, falsos positivos e risco residual
+- [x] Revisar o PR do **Rafael**. *(revisão do trabalho todo em 05/12)*
+- [x] Fala no vídeo: regras da plataforma, falsos positivos e risco residual
       (rodadas 8–12 da tabela §8).
 
 ## Lucas — rodadas, evidências e relatório
@@ -108,10 +108,10 @@ Dono de: `rodadas.py`, `relatorio.py`, `__main__.py`.
 
 ## Fechamento e entrega
 
-- [ ] Todos os PRs integrados em `trabalho-2`; suíte verde e `verificar_mutacoes.py` sem sobreviventes.
-- [ ] `resultados/` regerado e tabelas do README §8–9 batendo com ele.
-- [ ] Decidir se `trabalho-2` vira PR para `main` ou se a entrega aponta a branch.
-- [ ] Roteiro do vídeo: abertura (escopo) → ambiente → scalper → plataforma →
+- [x] Todos os PRs integrados em `trabalho-2`; suíte verde e `verificar_mutacoes.py` sem sobreviventes.
+- [x] `resultados/` regerado e tabelas do README §8–9 batendo com ele.
+- [x] Decidir se `trabalho-2` vira PR para `main` ou se a entrega aponta a branch. *(a `main` foi avançada até a `trabalho-2`)*
+- [x] Roteiro do vídeo: abertura (escopo) → ambiente → scalper → plataforma →
       demonstração + contrafactual → análise e limitações. Fala equilibrada.
 - [ ] Gravar, publicar e conferir o acesso ao vídeo.
 - [ ] Submeter o link do repositório e do vídeo no site da atividade.

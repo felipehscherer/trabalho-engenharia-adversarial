@@ -383,13 +383,16 @@ Cada integrante preenche a própria linha depois que o trabalho entra na branch
 
 ## 13. Declaração de uso de IA
 
-A implementação, os testes e esta documentação foram produzidos com apoio do
-Claude Code (Anthropic), a partir da proposta do Trabalho 1 e das decisões do
-grupo: interação escolhida, simplificações e aceitação das hipóteses. A
-verificação foi feita pela execução da suíte de testes e pela quebra
-proposital do código (seção 11). Cada integrante deve revisar e saber explicar o
-próprio módulo e o ciclo completo. Os integrantes devem confirmar esta declaração
-antes da entrega.
+Cada integrante declara abaixo como usou IA generativa na própria parte. Em
+todos os casos, as decisões de modelagem (interação escolhida, simplificações e
+hipóteses) foram do grupo, a partir da proposta do Trabalho 1, e a verificação
+foi feita pela execução da suíte de testes e pela quebra proposital do código
+(seção 11). Cada integrante revisou e sabe explicar o próprio módulo e o ciclo
+completo.
+
+**Felipe (base do simulador):** a primeira versão do simulador, dos testes e
+desta documentação foi produzida com apoio do Claude Code (Anthropic) e
+verificada com a suíte de testes e o `verificar_mutacoes.py`.
 
 **Eduardo (modo "reter para revisão"):** os testes, a implementação, o cenário
 de comparação e o texto das seções 9 e 10 foram escritos com o Claude Code,
@@ -397,7 +400,9 @@ seguindo o `CLAUDE.md`. Os testes foram rodados antes da implementação e
 falharam. Dois deles passavam por engano (a mensagem esperada era genérica) e
 foram corrigidos até falharem. Depois, a suíte e o `verificar_mutacoes.py`
 foram executados, com 3 mutações novas para as regras do modo. A vantagem de
-fila seguiu o mesmo processo, também com o Claude Code.
+fila seguiu o mesmo processo, também com o Claude Code. A revisão final do
+repositório e os slides da apresentação também foram feitos com o Claude Code,
+com os números conferidos contra os resultados gerados.
 
 **Rafael (orçamento que acompanha o lucro):** a implementação e o texto das seções
 9 e 10 foram feitos com o Claude Code, seguindo o `CLAUDE.md`. A validação foi
