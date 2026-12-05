@@ -62,6 +62,7 @@ def executar_venda(
     venda = cfg["venda"]
     fila = list(contas)
     random.Random(f"{cfg['simulacao']['semente']}-{rodada}-fila").shuffle(fila)
+    fila = _adiantar_scalper(cfg, rodada, fila)
     estoque = venda["estoque"]
     desfechos = []
     for conta in fila:
@@ -74,6 +75,19 @@ def executar_venda(
         status = "comprou" if comprados > 0 else "esgotado"
         desfechos.append(Desfecho(conta.id, conta.origem, status, comprados, bloqueios.get(conta.id)))
     return desfechos
+
+
+def _adiantar_scalper(cfg: dict[str, Any], rodada: int, fila: list[Conta]) -> list[Conta]:
+    """Vantagem da automação: cada conta do scalper fura a fila com probabilidade `vantagem_fila_scalper`.
+
+    As contas adiantadas vão para a frente, na ordem do sorteio; as demais seguem como estavam.
+    Com 0, a fila é exatamente o sorteio.
+    """
+    vantagem = cfg["venda"]["vantagem_fila_scalper"]
+    rng = random.Random(f"{cfg['simulacao']['semente']}-{rodada}-vantagem")
+    adiantadas = [c for c in fila if c.origem == "scalper" and rng.random() < vantagem]
+    ids = {c.id for c in adiantadas}
+    return adiantadas + [c for c in fila if c.id not in ids]
 
 
 def observacao_scalper(desfechos: list[Desfecho]) -> ObservacaoScalper:

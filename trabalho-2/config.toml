@@ -32,6 +32,10 @@ fracao_em_familia = 0.2
 # secundário (T1 §3.1: "ingressos reaparecendo no mercado secundário").
 # Menor que 1 porque a plataforma não monitora toda revenda.
 prob_revenda_detectada = 0.6
+# Vantagem de fila da automação (efeito da ameaça A2 do T1 só na ordem da
+# fila): probabilidade de cada conta do scalper furar a fila. 0 = fila
+# sorteada sem vantagem (base); 1 = todas as contas do scalper na frente.
+vantagem_fila_scalper = 0.0
 
 [scalper]
 # Ágio por ingresso revendido. Alto o bastante para compensar a automação
@@ -161,3 +165,8 @@ alteracoes = { "scalper.fracao_reinvestida" = 0.5 }
 nome = "ágio alto com reinvestimento"
 motivo = "Com reinvestimento, o ágio passa a influir na escala do ataque, e não só no lucro."
 alteracoes = { "scalper.agio_por_ingresso" = 400.0, "scalper.fracao_reinvestida" = 0.5 }
+
+[[cenario]]
+nome = "vantagem de fila"
+motivo = "Bots do scalper sempre à frente dos legítimos (efeito da ameaça A2 do T1 na ordem da fila)."
+alteracoes = { "venda.vantagem_fila_scalper" = 1.0 }

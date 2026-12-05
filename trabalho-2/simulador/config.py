@@ -46,7 +46,7 @@ def validar(cfg: dict[str, Any]) -> None:
         plat["limiar_inicial"] >= plat["limiar_minimo"],
         "plataforma.limiar_inicial deve ser >= limiar_minimo",
     )
-    for chave in ("fracao_em_familia", "prob_revenda_detectada"):
+    for chave in ("fracao_em_familia", "prob_revenda_detectada", "vantagem_fila_scalper"):
         _exigir(0.0 <= venda[chave] <= 1.0, f"venda.{chave} deve estar entre 0 e 1")
     _exigir(
         len(plat["ordem_dos_sinais"]) > 0 and set(plat["ordem_dos_sinais"]) <= set(SINAIS),

@@ -1,7 +1,10 @@
 """Testes do ambiente da venda (responsável: Felipe)."""
+import random
 from collections import Counter
 
 from simulador import ambiente
+from simulador.config import aplicar_alteracoes, carregar_config
+from simulador.rodadas import executar_simulacao
 from simulador.modelos import Conta, Desfecho, Estrategia
 
 
@@ -12,6 +15,7 @@ def cfg_venda(**alteracoes):
         "compradores_legitimos": 10,
         "fracao_em_familia": 0.2,
         "prob_revenda_detectada": 0.6,
+        "vantagem_fila_scalper": 0.0,
     }
     venda.update(alteracoes)
     return {"venda": venda, "simulacao": {"semente": 1}}
@@ -108,3 +112,43 @@ def test_pedido_visivel_nao_expoe_a_origem_da_conta():
     (pedido,) = ambiente.pedidos_visiveis([Conta("S001", "cpf", "x", "y", "scalper")])
     assert (pedido.conta_id, pedido.cartao, pedido.dispositivo) == ("S001", "x", "y")
     assert not hasattr(pedido, "origem")
+
+
+def fila_mista():
+    """10 legítimos e 10 contas do scalper intercalados."""
+    contas = []
+    for i in range(1, 11):
+        contas.append(legitima(i))
+        contas.append(Conta(f"S{i:03d}", f"cpf-S{i:03d}", f"x{i}", f"y{i}", "scalper"))
+    return contas
+
+
+def test_sem_vantagem_de_fila_a_ordem_e_o_sorteio_de_sempre():
+    contas = fila_mista()
+    esperada = list(contas)
+    random.Random("1-3-fila").shuffle(esperada)  # semente 1, rodada 3
+    desfechos = ambiente.executar_venda(cfg_venda(vantagem_fila_scalper=0.0), 3, contas, {})
+    assert [d.conta_id for d in desfechos] == [c.id for c in esperada]
+
+
+def test_vantagem_total_poe_todas_as_contas_do_scalper_na_frente():
+    desfechos = ambiente.executar_venda(cfg_venda(vantagem_fila_scalper=1.0), 3, fila_mista(), {})
+    assert [d.origem for d in desfechos] == ["scalper"] * 10 + ["legitimo"] * 10
+
+
+def test_vantagem_parcial_adianta_so_parte_das_contas_do_scalper():
+    """Com 0,5, algumas contas do scalper furam a fila e outras não (sorteio com a semente)."""
+    def scalper_na_frente(vantagem):
+        desfechos = ambiente.executar_venda(cfg_venda(vantagem_fila_scalper=vantagem), 3, fila_mista(), {})
+        origens = [d.origem for d in desfechos]
+        return origens.index("legitimo")  # contas do scalper antes do primeiro legítimo
+
+    assert scalper_na_frente(0.0) < scalper_na_frente(0.5) < scalper_na_frente(1.0) == 10
+
+
+def test_com_vantagem_total_o_scalper_leva_quase_todo_o_estoque_contra_b1():
+    cfg = aplicar_alteracoes(carregar_config(), {"venda.vantagem_fila_scalper": 1.0})
+    rodada2 = executar_simulacao(cfg)[1]
+    assert rodada2["celula_matriz"] == "A2/B1"
+    assert rodada2["resultado"]["ingressos_scalper"] == 96   # 48 contas × 2, todas antes dos legítimos
+    assert rodada2["resultado"]["legitimos_sem_ingresso"] == 86

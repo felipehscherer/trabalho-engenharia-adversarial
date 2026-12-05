@@ -13,7 +13,7 @@ from simulador.rodadas import executar_simulacao
 
 
 def cfg_venda():
-    venda = {"estoque": 3, "limite_por_cpf": 2, "prob_revenda_detectada": 1.0}
+    venda = {"estoque": 3, "limite_por_cpf": 2, "prob_revenda_detectada": 1.0, "vantagem_fila_scalper": 0.0}
     return {"venda": venda, "simulacao": {"semente": 1}}
 
 

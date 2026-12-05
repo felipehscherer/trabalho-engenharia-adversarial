@@ -22,6 +22,7 @@ def test_carrega_valores_do_arquivo_padrao():
         ("plataforma.limiar_inicial", 1, "limiar_inicial"),
         ("venda.fracao_em_familia", 1.5, "fracao_em_familia"),
         ("venda.prob_revenda_detectada", -0.1, "prob_revenda_detectada"),
+        ("venda.vantagem_fila_scalper", 1.5, "vantagem_fila_scalper deve estar entre 0 e 1"),
         ("plataforma.ordem_dos_sinais", ["cartao", "cpf"], "ordem_dos_sinais"),
     ],
 )
