@@ -14,7 +14,7 @@ entrega.** Dúvidas sobre o modelo: ler `README.md` (seções 4–5) e
 - [ ] Contribuição individual de cada integrante (abaixo)
 - [ ] Revisão cruzada (abaixo)
 - [ ] Fechamento e entrega (abaixo)
-- [ ] **Prazo de entrega:** ____/____/______ (preencher)
+- [x] **Prazo de entrega:** 05/12/2026
 
 > A base foi commitada pelo Felipe com apoio de IA (ver declaração no README).
 > A nota é individual e olha o histórico do repositório: **cada integrante

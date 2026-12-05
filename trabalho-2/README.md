@@ -170,7 +170,7 @@ probabilidade (sorteio com semente própria); com 0, a fila é só o sorteio.
 | [`resultados/rodadas.jsonl`](resultados/rodadas.jsonl) | Uma linha JSON por rodada: célula da matriz; estratégia, regra e motivo de cada agente; resultado; observação de cada lado; adaptação para a rodada seguinte; métricas |
 | [`resultados/relatorio.md`](resultados/relatorio.md) | Tabela por rodada e **cadeia causal** (o que cada lado fez, viu e mudou) |
 | [`resultados/evolucao.svg`](resultados/evolucao.svg) | Ingressos do scalper, legítimos sem ingresso e falsos positivos em cada rodada |
-| [`resultados/sensibilidade.md`](resultados/sensibilidade.md) | Doze cenários, incluindo a base |
+| [`resultados/sensibilidade.md`](resultados/sensibilidade.md) | Treze cenários, incluindo a base |
 
 ## 7. Hipóteses do modelo
 
@@ -228,7 +228,9 @@ Saída completa em [`resultados/relatorio.md`](resultados/relatorio.md).
 | 11–12 | A2/B2 | 16 contas totalmente isoladas | ambos ≥ 3 (no piso) | 26, 28 | 16, 18 | 0 | **Sem alavanca**: risco residual |
 
 **Leitura:**
-- A adaptação aparece nos dois lados em todas as rodadas a partir da 2.
+- Os dois lados mudam ao longo da disputa: o scalper troca de estratégia em 7
+  rodadas e a plataforma muda a postura em 8, sempre depois de observar algo do
+  outro.
 - Nenhum lado vence sempre: o scalper passa de 50 ingressos para 0 e volta a
   ~27.
 - A defesa não elimina o abuso, mas o encarece: o custo por conta sobe de 31
@@ -374,10 +376,10 @@ Cada integrante preenche a própria linha depois que o trabalho entra na branch
 
 | Integrante | O que fez | Arquivos | Commits |
 |---|---|---|---|
-| Felipe | _a preencher_ | | |
+| Felipe | Base do simulador: contratos, configuração e ambiente da venda, primeiras versões dos dois agentes, orquestrador, relatório, sensibilidade, verificação por mutação, `CLAUDE.md` e documentação | `modelos.py`, `config.py`, `ambiente.py`, `config.toml`, `CLAUDE.md` e a base dos demais módulos | `f2ad0e6`, `c76eeda`, `b2c27a0`, `efdba19` |
 | Rafael | Orçamento do scalper que acompanha o lucro (`fracao_reinvestida`), com testes escritos antes do código, 3 mutações novas, 2 cenários e análise nas seções 9 e 10 | `scalper.py`, `test_scalper.py`, `config.toml`; ajustes em `config.py`, `test_config.py`, `test_relatorio_e_sensibilidade.py` e `verificar_mutacoes.py` | `6b37504` |
 | Eduardo | Modo "reter para revisão" da plataforma (T1 §3.3, rodada 3), com testes escritos antes do código, 3 mutações novas, cenário de comparação e análise nas seções 9 e 10. Também fez a vantagem de fila da automação (tarefa do Felipe, combinada com ele), revisou o trabalho todo e corrigiu detalhes do README | `plataforma.py`, `tests/test_modo_reter.py`, `config.toml`; ajustes em `ambiente.py`, `config.py`, `modelos.py`, `rodadas.py` e `verificar_mutacoes.py`; vantagem de fila em `ambiente.py`, `tests/test_ambiente.py` | `acce806`, `a97d382`, `dd798fc`, `1af45f6` |
-| Lucas | _a preencher_ | | |
+| Lucas | Gráfico da evolução das rodadas (`resultados/evolucao.svg`), gerado pela CLI, com testes e documentação no README | `evolucao.py`, `tests/test_evolucao.py`; ajuste em `rodadas.py` | `9ea1e24` |
 
 ## 13. Declaração de uso de IA
 
