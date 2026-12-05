@@ -49,7 +49,11 @@ Resposta curta, a partir das evidências em [`resultados/`](resultados/):
    meio da venda.
 2. As regras são **explícitas (se–então)**, sem aprendizado por reforço.
 
-**Fora do escopo:** automação na fila e rate limit (ameaça A2), CAPTCHA e sinais
+**Da ameaça A2 (automação na fila), só entra o efeito na ordem da fila:** o
+parâmetro `venda.vantagem_fila_scalper` faz contas do scalper furarem a fila,
+como bots fariam. Na execução base ele é 0 e aparece só como cenário (seção 9).
+
+**Fora do escopo:** a mecânica da automação e o rate limit (resto da A2), CAPTCHA e sinais
 comportamentais (A3), reserva com expiração (E4), pagamento, mercado secundário
 dinâmico (o ágio é constante) e qualquer técnica real de ataque.
 
@@ -59,7 +63,7 @@ Requer Python 3.11+ e `pytest` (nenhuma outra dependência).
 
 ```bash
 cd trabalho-2
-python -m pytest                       # 78 testes
+python -m pytest                       # 83 testes
 python -m simulador                    # 12 rodadas com config.toml -> resultados/
 python -m simulador --sensibilidade    # também gera resultados/sensibilidade.md
 python -m simulador --rodadas 3        # mínimo do enunciado
@@ -156,6 +160,8 @@ Gera 90 compradores legítimos, dos quais 20% em duplas que dividem cartão e
 dispositivo, além das contas do scalper conforme a estratégia. A fila é
 sorteada com a semente da rodada; o estoque é de 100 ingressos e o limite é de 2
 por CPF. Cada legítimo quer 1 ingresso; cada conta do scalper quer o limite.
+Com `vantagem_fila_scalper` > 0, cada conta do scalper fura a fila com essa
+probabilidade (sorteio com semente própria); com 0, a fila é só o sorteio.
 
 ## 6. Evidências registradas
 
@@ -182,6 +188,7 @@ lado. Um teste falha se algum valor ficar sem comentário.
 | `venda.compradores_legitimos` | 90 | Menor que o estoque: sem scalper todos compram, então cada legítimo sem ingresso é efeito do conflito |
 | `venda.fracao_em_familia` | 0,2 | Duplas legítimas que dividem cartão e dispositivo; são a fonte de falso positivo |
 | `venda.prob_revenda_detectada` | 0,6 | A plataforma não monitora toda revenda (T1 §3.1) |
+| `venda.vantagem_fila_scalper` | 0 | Sem vantagem na base; 1 (bots sempre na frente) é comparado como cenário |
 | `scalper.agio_por_ingresso` | 150 | Alto o bastante para compensar a automação (pressuposto 3) |
 | `scalper.custo_conta` | 30 | Aluguel de CPF/conta de terceiro por abertura |
 | `scalper.custo_cartao` | 40 | O recurso mais caro de diversificar, por isso o scalper começa compartilhando |
@@ -248,6 +255,7 @@ Gerada com `python -m simulador --sensibilidade` (completa em
 | reter para revisão | 2 · 50 · 0 · 36 · 0 · 26 · 34 · 0 · 34 · 30 · 0 · 0 | 212 | 150 | 0 |
 | reinvestimento (0,5) | 2 · 56 · 0 · 0 · 34 · 0 · 0 · 26 · 50 · 0 · 28 · 0 | 196 | 180 | 36 |
 | ágio alto com reinvestimento | 2 · 61 · 0 · 36 · 0 · 0 · 28 · 60 · 0 · 30 · 0 · 28 | 245 | 219 | 36 |
+| vantagem de fila (1,0) | 2 · 96 · 0 · 42 · 0 · 32 · 42 · 0 · 36 · 0 · 32 · 32 | 314 | 278 | 36 |
 
 **O que muda com os valores:**
 - **Adaptação da plataforma:** sem ela, o scalper leva 2,3× mais ingressos
@@ -273,6 +281,12 @@ Gerada com `python -m simulador --sensibilidade` (completa em
     número de contas que cabe no orçamento, não o lucro esperado.
 - **Custo de diversificar:** com cartão barato, a defesa por cartão perde
   efeito (321 ingressos).
+- **Vantagem de fila:** com as contas do scalper sempre na frente, ele leva
+  314 ingressos contra 236 (com 0,5, leva 271). Na rodada 2, contra B1, leva
+  96 dos 100 ingressos, e 86 legítimos ficam sem ingresso. Mas as decisões dos
+  dois agentes são as mesmas da base, rodada a rodada, e ele continua zerado
+  nas rodadas 3, 5, 8 e 10. A fila decide **quanto** o scalper leva quando
+  passa; a defesa por vínculo decide **se** ele passa.
 - **Acaso:** com outra semente, o padrão é o mesmo (239 contra 236). A dinâmica
   vem das regras, não da sorte da fila.
 - **Reter em vez de bloquear:** sem falso positivo, não há contestação, e o
@@ -311,8 +325,10 @@ Gerada com `python -m simulador --sensibilidade` (completa em
   scalper.
 - Na rodada 5, a plataforma relaxa um sinal que estava ocioso porque o scalper
   já o contornava. A regra "ocioso → desligar" é ingênua e abre brecha.
-- Ficam fora: automação na fila, CAPTCHA, contas envelhecidas e fazendas de
-  cliques.
+- A vantagem de fila é só uma probabilidade fixa de furar a fila: a plataforma
+  não observa velocidade nem tem rate limit para reagir a ela.
+- Ficam fora: a mecânica da automação, rate limit, CAPTCHA, contas envelhecidas
+  e fazendas de cliques.
 
 **Melhorias possíveis:**
 - No modo `reter`, uma regra que afrouxa quando a revisão de legítimos fica
@@ -325,7 +341,7 @@ Gerada com `python -m simulador --sensibilidade` (completa em
 
 ## 11. Testes
 
-- **78 testes** em [`tests/`](tests/), escritos antes do código, conforme o
+- **83 testes** em [`tests/`](tests/), escritos antes do código, conforme o
   [`CLAUDE.md`](../CLAUDE.md). Eles verificam valores específicos (ex.: 48 → 21
   → 16 contas; IDs exatos bloqueados) e **relações causais** (bloqueio por *s*
   em *t* ⇒ grupo menor em *s* em *t*+1). Não comparam com um roteiro.
@@ -334,9 +350,9 @@ Gerada com `python -m simulador --sensibilidade` (completa em
 - O teste do gráfico executa a CLI com 3 rodadas e com a análise de
   sensibilidade. Compara cada ponto do SVG com a rodada e a contagem
   correspondentes em `rodadas.jsonl`.
-- **Quebra proposital:** `python verificar_mutacoes.py` aplica 16 defeitos nas
-  regras dos agentes, do ambiente e das métricas. Os 16 foram detectados (a
-  suíte falhou em cada um), e o código original voltou a passar com 78 testes.
+- **Quebra proposital:** `python verificar_mutacoes.py` aplica 17 defeitos nas
+  regras dos agentes, do ambiente e das métricas. Os 17 foram detectados (a
+  suíte falhou em cada um), e o código original voltou a passar com 83 testes.
 
 ## 12. Divisão de tarefas
 
@@ -360,7 +376,7 @@ Cada integrante preenche a própria linha depois que o trabalho entra na branch
 |---|---|---|---|
 | Felipe | _a preencher_ | | |
 | Rafael | Orçamento do scalper que acompanha o lucro (`fracao_reinvestida`), com testes escritos antes do código, 3 mutações novas, 2 cenários e análise nas seções 9 e 10 | `scalper.py`, `test_scalper.py`, `config.toml`; ajustes em `config.py`, `test_config.py`, `test_relatorio_e_sensibilidade.py` e `verificar_mutacoes.py` | `6b37504` |
-| Eduardo | Modo "reter para revisão" da plataforma (T1 §3.3, rodada 3), com testes escritos antes do código, 3 mutações novas, cenário de comparação e análise nas seções 9 e 10 | `plataforma.py`, `tests/test_modo_reter.py`, `config.toml`; ajustes em `ambiente.py`, `config.py`, `modelos.py`, `rodadas.py` e `verificar_mutacoes.py` | `acce806`, `a97d382` |
+| Eduardo | Modo "reter para revisão" da plataforma (T1 §3.3, rodada 3), com testes escritos antes do código, 3 mutações novas, cenário de comparação e análise nas seções 9 e 10. Também fez a vantagem de fila da automação (tarefa do Felipe, combinada com ele), revisou o trabalho todo e corrigiu detalhes do README | `plataforma.py`, `tests/test_modo_reter.py`, `config.toml`; ajustes em `ambiente.py`, `config.py`, `modelos.py`, `rodadas.py` e `verificar_mutacoes.py`; vantagem de fila em `ambiente.py`, `tests/test_ambiente.py` | `acce806`, `a97d382`, `dd798fc`, `1af45f6` |
 | Lucas | _a preencher_ | | |
 
 ## 13. Declaração de uso de IA
@@ -378,7 +394,8 @@ de comparação e o texto das seções 9 e 10 foram escritos com o Claude Code,
 seguindo o `CLAUDE.md`. Os testes foram rodados antes da implementação e
 falharam. Dois deles passavam por engano (a mensagem esperada era genérica) e
 foram corrigidos até falharem. Depois, a suíte e o `verificar_mutacoes.py`
-foram executados, com 3 mutações novas para as regras do modo.
+foram executados, com 3 mutações novas para as regras do modo. A vantagem de
+fila seguiu o mesmo processo, também com o Claude Code.
 
 **Rafael (orçamento que acompanha o lucro):** a implementação e o texto das seções
 9 e 10 foram feitos com o Claude Code, seguindo o `CLAUDE.md`. A validação foi

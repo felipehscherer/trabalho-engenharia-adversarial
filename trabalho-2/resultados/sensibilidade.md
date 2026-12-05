@@ -16,6 +16,7 @@ Cada linha é a simulação inteira com uma alteração nas hipóteses de `confi
 | reter para revisão | plataforma.modo = reter | 2 · 50 · 0 · 36 · 0 · 26 · 34 · 0 · 34 · 30 · 0 · 0 | 212 | 150 | 0 | 131 | 0 | 15630 | 112222222222 |
 | reinvestimento | scalper.fracao_reinvestida = 0.5 | 2 · 56 · 0 · 0 · 34 · 0 · 0 · 26 · 50 · 0 · 28 · 0 | 196 | 180 | 36 | 271 | 0 | 6150 | 112222222222 |
 | ágio alto com reinvestimento | scalper.agio_por_ingresso = 400.0, scalper.fracao_reinvestida = 0.5 | 2 · 61 · 0 · 36 · 0 · 0 · 28 · 60 · 0 · 30 · 0 · 28 | 245 | 219 | 36 | 261 | 0 | 70160 | 112222222222 |
+| vantagem de fila | venda.vantagem_fila_scalper = 1.0 | 2 · 96 · 0 · 42 · 0 · 32 · 42 · 0 · 36 · 0 · 32 · 32 | 314 | 278 | 36 | 111 | 0 | 30990 | 112222222222 |
 
 ## Motivo de cada cenário
 
@@ -31,3 +32,4 @@ Cada linha é a simulação inteira com uma alteração nas hipóteses de `confi
 - **reter para revisão:** T1 §3.3, rodada 3: compra suspeita fica retida; o legítimo não é barrado, mas cada revisão custa.
 - **reinvestimento:** O scalper põe metade do lucro da rodada anterior no orçamento da seguinte.
 - **ágio alto com reinvestimento:** Com reinvestimento, o ágio passa a influir na escala do ataque, e não só no lucro.
+- **vantagem de fila:** Bots do scalper sempre à frente dos legítimos (efeito da ameaça A2 do T1 na ordem da fila).

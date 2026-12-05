@@ -9,7 +9,7 @@ entrega.** Dúvidas sobre o modelo: ler `README.md` (seções 4–5) e
 - [x] Interação escolhida (ameaça A1 do T1) e simplificações aprovadas
 - [x] `CLAUDE.md` na raiz (regras de teste — leitura obrigatória)
 - [x] Base do simulador: ambiente, scalper, plataforma, rodadas, relatório, sensibilidade
-- [x] 78 testes passando; 16/16 mutações detectadas (`verificar_mutacoes.py`)
+- [x] 83 testes passando; 17/17 mutações detectadas (`verificar_mutacoes.py`)
 - [x] Evidências geradas em `resultados/` e análise no `README.md` (seções 8–10)
 - [ ] Contribuição individual de cada integrante (abaixo)
 - [ ] Revisão cruzada (abaixo)
@@ -40,14 +40,14 @@ entrega.** Dúvidas sobre o modelo: ler `README.md` (seções 4–5) e
 
 Dono de: `modelos.py`, `config.py`, `ambiente.py`, `config.toml`.
 
-- [ ] **Vantagem de fila da automação.** Novo parâmetro `venda.vantagem_fila_scalper`
+- [x] **Vantagem de fila da automação.** *(feita pelo Eduardo, combinado com o Felipe)* Novo parâmetro `venda.vantagem_fila_scalper`
       (0 = sem vantagem; 1 = contas do scalper sempre na frente). Hoje a fila é
       sorteada sem considerar bots (ameaça A2 do T1 fica fora; isto é só o efeito
       na ordem).
   - Testes: com 1.0, todas as contas do scalper aparecem antes das legítimas;
     com 0.0, a ordem é igual à atual (mesma semente).
   - Acrescentar um cenário em `[[cenario]]` e comentar o efeito no README §9.
-- [ ] Atualizar a seção 2 do README se a mudança afetar o escopo.
+- [x] Atualizar a seção 2 do README se a mudança afetar o escopo.
 - [ ] Revisar o PR do **Lucas**.
 - [ ] Fala no vídeo: escopo, ligação com o T1 e o ambiente (rodadas 1–2 da tabela §8).
 
