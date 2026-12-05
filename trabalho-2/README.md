@@ -59,7 +59,7 @@ Requer Python 3.11+ e `pytest` (nenhuma outra dependência).
 
 ```bash
 cd trabalho-2
-python -m pytest                       # 76 testes
+python -m pytest                       # 78 testes
 python -m simulador                    # 12 rodadas com config.toml -> resultados/
 python -m simulador --sensibilidade    # também gera resultados/sensibilidade.md
 python -m simulador --rodadas 3        # mínimo do enunciado
@@ -79,7 +79,7 @@ flowchart LR
     end
     S[scalper.py<br/>adversário] <--> ORQ
     P[plataforma.py<br/>defensor] <--> ORQ
-    ORQ --> EV[resultados/<br/>rodadas.jsonl<br/>relatorio.md]
+    ORQ --> EV[resultados/<br/>rodadas.jsonl<br/>relatorio.md<br/>evolucao.svg]
     ORQ --> SEN[sensibilidade.py<br/>cenários]
 ```
 
@@ -92,6 +92,7 @@ flowchart LR
 | [`simulador/plataforma.py`](simulador/plataforma.py) | Agente defensor | Eduardo |
 | [`simulador/rodadas.py`](simulador/rodadas.py) | Ciclo ação → resposta → observação → adaptação e evidências | Lucas |
 | [`simulador/relatorio.py`](simulador/relatorio.py) | Tabela e cadeia causal legíveis | Lucas |
+| [`simulador/evolucao.py`](simulador/evolucao.py) | Gráfico das três métricas por rodada | Lucas |
 | [`simulador/sensibilidade.py`](simulador/sensibilidade.py) | Executa e resume os cenários | Rafael e Eduardo |
 
 **Assimetria de informação:**
@@ -162,6 +163,7 @@ por CPF. Cada legítimo quer 1 ingresso; cada conta do scalper quer o limite.
 |---|---|
 | [`resultados/rodadas.jsonl`](resultados/rodadas.jsonl) | Uma linha JSON por rodada: célula da matriz; estratégia, regra e motivo de cada agente; resultado; observação de cada lado; adaptação para a rodada seguinte; métricas |
 | [`resultados/relatorio.md`](resultados/relatorio.md) | Tabela por rodada e **cadeia causal** (o que cada lado fez, viu e mudou) |
+| [`resultados/evolucao.svg`](resultados/evolucao.svg) | Ingressos do scalper, legítimos sem ingresso e falsos positivos em cada rodada |
 | [`resultados/sensibilidade.md`](resultados/sensibilidade.md) | Doze cenários, incluindo a base |
 
 ## 7. Hipóteses do modelo
@@ -203,6 +205,8 @@ lado. Um teste falha se algum valor ficar sem comentário.
 ## 8. Resultados da execução base
 
 Saída completa em [`resultados/relatorio.md`](resultados/relatorio.md).
+
+![Ingressos do scalper, legítimos sem ingresso e falsos positivos por rodada](resultados/evolucao.svg)
 
 | Rodada | Célula | Scalper | Plataforma | Ingr. scalper | Legítimos sem ingresso | Falsos positivos | O que aconteceu |
 |---:|---|---|---|---:|---:|---:|---|
@@ -313,19 +317,21 @@ Gerada com `python -m simulador --sensibilidade` (completa em
 - Scalper com sondas parciais (testar um subgrupo antes de arriscar todas as
   contas).
 - Sinal de idade da conta.
-- Gráfico da evolução por rodada.
 
 ## 11. Testes
 
-- **76 testes** em [`tests/`](tests/), escritos antes do código, conforme o
+- **78 testes** em [`tests/`](tests/), escritos antes do código, conforme o
   [`CLAUDE.md`](../CLAUDE.md). Eles verificam valores específicos (ex.: 48 → 21
   → 16 contas; IDs exatos bloqueados) e **relações causais** (bloqueio por *s*
   em *t* ⇒ grupo menor em *s* em *t*+1). Não comparam com um roteiro.
 - Os testes de integração exigem que a propriedade seja exercitada pelo menos 3
   vezes, para não passarem por vacuidade.
+- O teste do gráfico executa a CLI com 3 rodadas e com a análise de
+  sensibilidade. Compara cada ponto do SVG com a rodada e a contagem
+  correspondentes em `rodadas.jsonl`.
 - **Quebra proposital:** `python verificar_mutacoes.py` aplica 16 defeitos nas
   regras dos agentes, do ambiente e das métricas. Os 16 foram detectados (a
-  suíte falhou em cada um), e o código original voltou a passar com 76 testes.
+  suíte falhou em cada um), e o código original voltou a passar com 78 testes.
 
 ## 12. Divisão de tarefas
 
@@ -372,3 +378,7 @@ foram executados, com 3 mutações novas para as regras do modo.
 **Rafael (orçamento que acompanha o lucro):** a implementação e o texto das seções
 9 e 10 foram feitos com o Claude Code, seguindo o `CLAUDE.md`. A validação foi
 concluída com a suíte de testes e o `verificar_mutacoes.py`.
+
+**Lucas (gráfico da evolução):** o gerador SVG, a integração com o registro de
+evidências, os testes pela CLI e a documentação do gráfico foram preparados
+com apoio do ChatGPT (OpenAI).

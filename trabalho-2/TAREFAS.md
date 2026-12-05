@@ -9,7 +9,7 @@ entrega.** Dúvidas sobre o modelo: ler `README.md` (seções 4–5) e
 - [x] Interação escolhida (ameaça A1 do T1) e simplificações aprovadas
 - [x] `CLAUDE.md` na raiz (regras de teste — leitura obrigatória)
 - [x] Base do simulador: ambiente, scalper, plataforma, rodadas, relatório, sensibilidade
-- [x] 76 testes passando; 16/16 mutações detectadas (`verificar_mutacoes.py`)
+- [x] 78 testes passando; 16/16 mutações detectadas (`verificar_mutacoes.py`)
 - [x] Evidências geradas em `resultados/` e análise no `README.md` (seções 8–10)
 - [ ] Contribuição individual de cada integrante (abaixo)
 - [ ] Revisão cruzada (abaixo)
@@ -85,7 +85,7 @@ Dono de: `plataforma.py` (e coautor de `sensibilidade.py`).
 
 Dono de: `rodadas.py`, `relatorio.py`, `__main__.py`.
 
-- [ ] **Gráfico da evolução.** Gerar `resultados/evolucao.svg` com ingressos do
+- [x] **Gráfico da evolução.** Gerar `resultados/evolucao.svg` com ingressos do
       scalper, legítimos sem ingresso e falsos positivos por rodada. Preferir SVG
       escrito à mão (sem dependência); se usar matplotlib, criar
       `requirements.txt` e atualizar o README §3.

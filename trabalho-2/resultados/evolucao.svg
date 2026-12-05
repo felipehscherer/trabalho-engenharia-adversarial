@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-labelledby="titulo descricao" font-family="system-ui, sans-serif" font-size="14" fill="#172033">
+  <title id="titulo">Evolução da venda por rodada</title>
+  <desc id="descricao">Contagens por rodada de ingressos do scalper, compradores legítimos sem ingresso e falsos positivos.</desc>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <text x="66" y="37" font-size="26" font-weight="700">Evolução da venda por rodada</text>
+  <text x="66" y="70">Contagem</text>
+  <line x1="66" x2="864" y1="320.00" y2="320.00" stroke="#64748b" />
+  <text x="54" y="325.00" text-anchor="end">0</text>
+  <line x1="66" x2="864" y1="273.60" y2="273.60" stroke="#cbd5e1" />
+  <text x="54" y="278.60" text-anchor="end">10</text>
+  <line x1="66" x2="864" y1="227.20" y2="227.20" stroke="#cbd5e1" />
+  <text x="54" y="232.20" text-anchor="end">20</text>
+  <line x1="66" x2="864" y1="180.80" y2="180.80" stroke="#cbd5e1" />
+  <text x="54" y="185.80" text-anchor="end">30</text>
+  <line x1="66" x2="864" y1="134.40" y2="134.40" stroke="#cbd5e1" />
+  <text x="54" y="139.40" text-anchor="end">40</text>
+  <line x1="66" x2="864" y1="88.00" y2="88.00" stroke="#cbd5e1" />
+  <text x="54" y="93.00" text-anchor="end">50</text>
+  <text x="66.00" y="350" text-anchor="middle">1</text>
+  <text x="138.55" y="350" text-anchor="middle">2</text>
+  <text x="211.09" y="350" text-anchor="middle">3</text>
+  <text x="283.64" y="350" text-anchor="middle">4</text>
+  <text x="356.18" y="350" text-anchor="middle">5</text>
+  <text x="428.73" y="350" text-anchor="middle">6</text>
+  <text x="501.27" y="350" text-anchor="middle">7</text>
+  <text x="573.82" y="350" text-anchor="middle">8</text>
+  <text x="646.36" y="350" text-anchor="middle">9</text>
+  <text x="718.91" y="350" text-anchor="middle">10</text>
+  <text x="791.45" y="350" text-anchor="middle">11</text>
+  <text x="864.00" y="350" text-anchor="middle">12</text>
+  <text x="465.0" y="375" text-anchor="middle">Rodada</text>
+  <g id="ingressos_scalper" stroke="#1d4ed8" fill="none">
+    <polyline points="66.00,310.72 138.55,88.00 211.09,320.00 283.64,152.96 356.18,320.00 428.73,199.36 501.27,162.24 573.82,320.00 646.36,162.24 718.91,320.00 791.45,199.36 864.00,190.08" stroke-width="2.5" />
+    <circle cx="66.00" cy="310.72" r="3" stroke-width="1.8" data-rodada="1" data-valor="2">
+      <title>Rodada 1 · Ingressos do scalper: 2</title>
+    </circle>
+    <circle cx="138.55" cy="88.00" r="3" stroke-width="1.8" data-rodada="2" data-valor="50">
+      <title>Rodada 2 · Ingressos do scalper: 50</title>
+    </circle>
+    <circle cx="211.09" cy="320.00" r="3" stroke-width="1.8" data-rodada="3" data-valor="0">
+      <title>Rodada 3 · Ingressos do scalper: 0</title>
+    </circle>
+    <circle cx="283.64" cy="152.96" r="3" stroke-width="1.8" data-rodada="4" data-valor="36">
+      <title>Rodada 4 · Ingressos do scalper: 36</title>
+    </circle>
+    <circle cx="356.18" cy="320.00" r="3" stroke-width="1.8" data-rodada="5" data-valor="0">
+      <title>Rodada 5 · Ingressos do scalper: 0</title>
+    </circle>
+    <circle cx="428.73" cy="199.36" r="3" stroke-width="1.8" data-rodada="6" data-valor="26">
+      <title>Rodada 6 · Ingressos do scalper: 26</title>
+    </circle>
+    <circle cx="501.27" cy="162.24" r="3" stroke-width="1.8" data-rodada="7" data-valor="34">
+      <title>Rodada 7 · Ingressos do scalper: 34</title>
+    </circle>
+    <circle cx="573.82" cy="320.00" r="3" stroke-width="1.8" data-rodada="8" data-valor="0">
+      <title>Rodada 8 · Ingressos do scalper: 0</title>
+    </circle>
+    <circle cx="646.36" cy="162.24" r="3" stroke-width="1.8" data-rodada="9" data-valor="34">
+      <title>Rodada 9 · Ingressos do scalper: 34</title>
+    </circle>
+    <circle cx="718.91" cy="320.00" r="3" stroke-width="1.8" data-rodada="10" data-valor="0">
+      <title>Rodada 10 · Ingressos do scalper: 0</title>
+    </circle>
+    <circle cx="791.45" cy="199.36" r="3" stroke-width="1.8" data-rodada="11" data-valor="26">
+      <title>Rodada 11 · Ingressos do scalper: 26</title>
+    </circle>
+    <circle cx="864.00" cy="190.08" r="3" stroke-width="1.8" data-rodada="12" data-valor="28">
+      <title>Rodada 12 · Ingressos do scalper: 28</title>
+    </circle>
+  </g>
+  <line x1="66" x2="94" y1="400" y2="400" stroke="#1d4ed8" stroke-width="2.5" />
+  <text x="102" y="405">Ingressos do scalper</text>
+  <g id="legitimos_sem_ingresso" stroke="#b45309" fill="none">
+    <polyline points="66.00,320.00 138.55,134.40 211.09,320.00 283.64,199.36 356.18,320.00 428.73,245.76 501.27,208.64 573.82,236.48 646.36,208.64 718.91,236.48 791.45,245.76 864.00,236.48" stroke-width="2.5" stroke-dasharray="8 5" />
+    <circle cx="66.00" cy="320.00" r="5" stroke-width="1.8" data-rodada="1" data-valor="0">
+      <title>Rodada 1 · Legítimos sem ingresso: 0</title>
+    </circle>
+    <circle cx="138.55" cy="134.40" r="5" stroke-width="1.8" data-rodada="2" data-valor="40">
+      <title>Rodada 2 · Legítimos sem ingresso: 40</title>
+    </circle>
+    <circle cx="211.09" cy="320.00" r="5" stroke-width="1.8" data-rodada="3" data-valor="0">
+      <title>Rodada 3 · Legítimos sem ingresso: 0</title>
+    </circle>
+    <circle cx="283.64" cy="199.36" r="5" stroke-width="1.8" data-rodada="4" data-valor="26">
+      <title>Rodada 4 · Legítimos sem ingresso: 26</title>
+    </circle>
+    <circle cx="356.18" cy="320.00" r="5" stroke-width="1.8" data-rodada="5" data-valor="0">
+      <title>Rodada 5 · Legítimos sem ingresso: 0</title>
+    </circle>
+    <circle cx="428.73" cy="245.76" r="5" stroke-width="1.8" data-rodada="6" data-valor="16">
+      <title>Rodada 6 · Legítimos sem ingresso: 16</title>
+    </circle>
+    <circle cx="501.27" cy="208.64" r="5" stroke-width="1.8" data-rodada="7" data-valor="24">
+      <title>Rodada 7 · Legítimos sem ingresso: 24</title>
+    </circle>
+    <circle cx="573.82" cy="236.48" r="5" stroke-width="1.8" data-rodada="8" data-valor="18">
+      <title>Rodada 8 · Legítimos sem ingresso: 18</title>
+    </circle>
+    <circle cx="646.36" cy="208.64" r="5" stroke-width="1.8" data-rodada="9" data-valor="24">
+      <title>Rodada 9 · Legítimos sem ingresso: 24</title>
+    </circle>
+    <circle cx="718.91" cy="236.48" r="5" stroke-width="1.8" data-rodada="10" data-valor="18">
+      <title>Rodada 10 · Legítimos sem ingresso: 18</title>
+    </circle>
+    <circle cx="791.45" cy="245.76" r="5" stroke-width="1.8" data-rodada="11" data-valor="16">
+      <title>Rodada 11 · Legítimos sem ingresso: 16</title>
+    </circle>
+    <circle cx="864.00" cy="236.48" r="5" stroke-width="1.8" data-rodada="12" data-valor="18">
+      <title>Rodada 12 · Legítimos sem ingresso: 18</title>
+    </circle>
+  </g>
+  <line x1="300" x2="328" y1="400" y2="400" stroke="#b45309" stroke-width="2.5" stroke-dasharray="8 5" />
+  <text x="336" y="405">Legítimos sem ingresso</text>
+  <g id="falsos_positivos" stroke="#047857" fill="none">
+    <polyline points="66.00,320.00 138.55,320.00 211.09,320.00 283.64,320.00 356.18,320.00 428.73,320.00 501.27,320.00 573.82,236.48 646.36,320.00 718.91,236.48 791.45,320.00 864.00,320.00" stroke-width="2.5" stroke-dasharray="2 5" />
+    <circle cx="66.00" cy="320.00" r="7" stroke-width="1.8" data-rodada="1" data-valor="0">
+      <title>Rodada 1 · Falsos positivos: 0</title>
+    </circle>
+    <circle cx="138.55" cy="320.00" r="7" stroke-width="1.8" data-rodada="2" data-valor="0">
+      <title>Rodada 2 · Falsos positivos: 0</title>
+    </circle>
+    <circle cx="211.09" cy="320.00" r="7" stroke-width="1.8" data-rodada="3" data-valor="0">
+      <title>Rodada 3 · Falsos positivos: 0</title>
+    </circle>
+    <circle cx="283.64" cy="320.00" r="7" stroke-width="1.8" data-rodada="4" data-valor="0">
+      <title>Rodada 4 · Falsos positivos: 0</title>
+    </circle>
+    <circle cx="356.18" cy="320.00" r="7" stroke-width="1.8" data-rodada="5" data-valor="0">
+      <title>Rodada 5 · Falsos positivos: 0</title>
+    </circle>
+    <circle cx="428.73" cy="320.00" r="7" stroke-width="1.8" data-rodada="6" data-valor="0">
+      <title>Rodada 6 · Falsos positivos: 0</title>
+    </circle>
+    <circle cx="501.27" cy="320.00" r="7" stroke-width="1.8" data-rodada="7" data-valor="0">
+      <title>Rodada 7 · Falsos positivos: 0</title>
+    </circle>
+    <circle cx="573.82" cy="236.48" r="7" stroke-width="1.8" data-rodada="8" data-valor="18">
+      <title>Rodada 8 · Falsos positivos: 18</title>
+    </circle>
+    <circle cx="646.36" cy="320.00" r="7" stroke-width="1.8" data-rodada="9" data-valor="0">
+      <title>Rodada 9 · Falsos positivos: 0</title>
+    </circle>
+    <circle cx="718.91" cy="236.48" r="7" stroke-width="1.8" data-rodada="10" data-valor="18">
+      <title>Rodada 10 · Falsos positivos: 18</title>
+    </circle>
+    <circle cx="791.45" cy="320.00" r="7" stroke-width="1.8" data-rodada="11" data-valor="0">
+      <title>Rodada 11 · Falsos positivos: 0</title>
+    </circle>
+    <circle cx="864.00" cy="320.00" r="7" stroke-width="1.8" data-rodada="12" data-valor="0">
+      <title>Rodada 12 · Falsos positivos: 0</title>
+    </circle>
+  </g>
+  <line x1="570" x2="598" y1="400" y2="400" stroke="#047857" stroke-width="2.5" stroke-dasharray="2 5" />
+  <text x="606" y="405">Falsos positivos</text>
+</svg>

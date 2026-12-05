@@ -104,6 +104,7 @@ def _metricas(cfg, estrategia, desfechos, limiares) -> dict[str, float]:
 
 
 def salvar_evidencias(registros: list[dict[str, Any]], pasta: str | Path) -> Path:
+    from simulador.evolucao import gravar_evolucao
     from simulador.relatorio import gerar_relatorio
 
     pasta = Path(pasta)
@@ -112,4 +113,5 @@ def salvar_evidencias(registros: list[dict[str, Any]], pasta: str | Path) -> Pat
         for r in registros:
             arq.write(json.dumps(r, ensure_ascii=False) + "\n")
     (pasta / "relatorio.md").write_text(gerar_relatorio(registros), encoding="utf-8")
+    gravar_evolucao(registros, pasta / "evolucao.svg")
     return pasta
