@@ -103,8 +103,8 @@ Dono de: `rodadas.py`, `relatorio.py`, `__main__.py`.
 - [ ] Ler `CLAUDE.md`, rodar `python -m pytest` na própria máquina e ver passar.
 - [ ] Conseguir explicar o ciclo inteiro: decidir → venda → observação → adaptação,
       e responder à pergunta central com um exemplo da tabela §8.
-- [ ] Preencher sua linha em "Contribuições individuais" (README §12) depois do merge.
-- [ ] Confirmar a declaração de uso de IA (README §13) e acrescentar outros usos.
+- [x] Preencher sua linha em "Contribuições individuais" (README §12) depois do merge.
+- [x] Confirmar a declaração de uso de IA (README §13) e acrescentar outros usos.
 
 ## Fechamento e entrega
 
