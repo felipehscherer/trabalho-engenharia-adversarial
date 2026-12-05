@@ -30,7 +30,7 @@ Resposta curta, a partir das evidências em [`resultados/`](resultados/):
   scalper passa a operar (risco residual).
 - **Contrafactual:** com a plataforma congelada em B1, o scalper nunca
   diversifica e leva 545 ingressos em 12 rodadas, contra 236 na execução com
-  adaptação. Com o scalper congelado, ele não leva mais nada após a rodada 3. O
+  adaptação. Com o scalper congelado, ele não leva mais nada a partir da rodada 3. O
   comportamento de cada lado depende do outro.
 
 ## 2. Escopo e coerência com o Trabalho 1
@@ -217,7 +217,7 @@ Saída completa em [`resultados/relatorio.md`](resultados/relatorio.md).
 | 5 | A2/B2 | idem | + dispositivo ≥ 3 | 0 | 0 | 0 | Bloqueado por dispositivo → isola; cartão ocioso é desligado |
 | 6–7 | A2/B2 | 16→21 contas, reagrupa cartão | religa cartão e baixa para ≥ 2 | 26, 34 | 16, 24 | 0 | Scalper economiza; plataforma aperta |
 | 8 | A2/B2 | 24 contas, 2/cartão | cartão ≥ 2 | 0 | 18 | **18** | Pega o scalper, mas bloqueia 9 famílias → afrouxa, piso 3 |
-| 9–10 | A2/B2 | 18 contas, 2/dispositivo | dispositivo ≥ 2 | 34, 0 | 24, 18 | 0, **18** | Mesmo ciclo no dispositivo → afrouxa, piso 3 |
+| 9–10 | A2/B2 | 18 contas, 2/dispositivo | ambos ≥ 3 → dispositivo ≥ 2 | 34, 0 | 24, 18 | 0, **18** | Mesmo ciclo no dispositivo → afrouxa, piso 3 |
 | 11–12 | A2/B2 | 16 contas totalmente isoladas | ambos ≥ 3 (no piso) | 26, 28 | 16, 18 | 0 | **Sem alavanca**: risco residual |
 
 **Leitura:**
@@ -283,6 +283,11 @@ Gerada com `python -m simulador --sensibilidade` (completa em
   revisões no total, e a utilidade cai de 723 para 629, porque as mesmas 18
   contas de famílias são revisadas a cada rodada. O atrito sai do comprador e
   vira custo operacional da plataforma.
+- **Reter equivale a tirar as famílias:** os cenários "reter para revisão" e
+  "sem famílias" dão a mesma série para o scalper (212 ingressos, 150
+  legítimos sem ingresso, 0 falsos positivos). Nos dois, não há contestação,
+  e a plataforma aperta até zerar o scalper. É a confirmação de que o freio da
+  defesa são os falsos positivos em famílias, não a falta de sinais.
 
 ## 10. Limitações e melhorias
 
