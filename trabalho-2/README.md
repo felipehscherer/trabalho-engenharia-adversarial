@@ -3,7 +3,7 @@
 **Interação implementada:** concentração de ingressos por identidades múltiplas
 (scalper) × limite por CPF com detecção de vínculos entre contas (plataforma).
 
-**Grupo 1:** Eduardo dos Santos Paim, Felipe H. Scherer, Rafael da Silva Moral e
+**Grupo 6:** Eduardo dos Santos Paim, Felipe H. Scherer, Rafael da Silva Moral e
 Lucas Correa Rodrigues.
 
 > Protótipo de simulação com contas, CPFs, cartões e dispositivos **sintéticos**.
