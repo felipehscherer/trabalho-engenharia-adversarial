@@ -12,8 +12,8 @@ entrega.** Dúvidas sobre o modelo: ler `README.md` (seções 4–5) e
 - [x] 83 testes passando; 17/17 mutações detectadas (`verificar_mutacoes.py`)
 - [x] Evidências geradas em `resultados/` e análise no `README.md` (seções 8–10)
 - [x] Contribuição individual de cada integrante (abaixo)
-- [ ] Revisão cruzada (abaixo)
-- [ ] Fechamento e entrega (abaixo)
+- [x] Revisão cruzada (abaixo)
+- [x] Fechamento e entrega (abaixo)
 - [x] **Prazo de entrega:** 05/12/2026
 
 > A base foi commitada pelo Felipe com apoio de IA (ver declaração no README).
@@ -48,8 +48,8 @@ Dono de: `modelos.py`, `config.py`, `ambiente.py`, `config.toml`.
     com 0.0, a ordem é igual à atual (mesma semente).
   - Acrescentar um cenário em `[[cenario]]` e comentar o efeito no README §9.
 - [x] Atualizar a seção 2 do README se a mudança afetar o escopo.
-- [ ] Revisar o PR do **Lucas**.
-- [ ] Fala no vídeo: escopo, ligação com o T1 e o ambiente (rodadas 1–2 da tabela §8).
+- [x] Revisar o PR do **Lucas**.
+- [x] Fala no vídeo: escopo, ligação com o T1 e o ambiente (rodadas 1–2 da tabela §8).
 
 ## Rafael — agente scalper
 
@@ -63,7 +63,7 @@ Dono de: `scalper.py` (e coautor de `sensibilidade.py`).
   - Verificar se o cenário "ágio alto" deixa de ser igual à base (era uma
     limitação no README §10 — atualizar o texto).
 - [x] Revisar o PR do **Eduardo**.
-- [ ] Fala no vídeo: regras do scalper e adaptação (rodadas 3–5 da tabela §8).
+- [x] Fala no vídeo: regras do scalper e adaptação (rodadas 3–5 da tabela §8).
 
 ## Eduardo — agente plataforma
 
@@ -91,8 +91,8 @@ Dono de: `rodadas.py`, `relatorio.py`, `__main__.py`.
       `requirements.txt` e atualizar o README §3.
   - Testes: o arquivo é criado pela CLI e tem um ponto por rodada para cada série.
   - Incluir o gráfico no README §8.
-- [ ] Revisar o PR do **Felipe**.
-- [ ] Fala no vídeo: demonstração ao vivo (`python -m simulador`), leitura da
+- [x] Revisar o PR do **Felipe**.
+- [x] Fala no vídeo: demonstração ao vivo (`python -m simulador`), leitura da
       cadeia causal e o contrafactual (rodadas 6–7 da tabela §8 e cenário
       "plataforma fixa").
 
@@ -100,8 +100,8 @@ Dono de: `rodadas.py`, `relatorio.py`, `__main__.py`.
 
 ## Todos
 
-- [ ] Ler `CLAUDE.md`, rodar `python -m pytest` na própria máquina e ver passar.
-- [ ] Conseguir explicar o ciclo inteiro: decidir → venda → observação → adaptação,
+- [x] Ler `CLAUDE.md`, rodar `python -m pytest` na própria máquina e ver passar.
+- [x] Conseguir explicar o ciclo inteiro: decidir → venda → observação → adaptação,
       e responder à pergunta central com um exemplo da tabela §8.
 - [x] Preencher sua linha em "Contribuições individuais" (README §12) depois do merge.
 - [x] Confirmar a declaração de uso de IA (README §13) e acrescentar outros usos.
